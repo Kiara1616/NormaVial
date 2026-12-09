@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   deploy-hf-space:
-    name: Sync Repository to Hugging Face Spaces (Docker)
+    name: Sync Repository to Hugging Face Spaces (Gradio Free)
     runs-on: ubuntu-latest
 
     steps:
@@ -37,7 +37,7 @@ jobs:
                 echo "- Variable del repositorio: \`HF_SPACE_REPO\` (por ejemplo, \`Kiara1616/NormaVial\`)."
               fi
               echo ""
-              echo "Cuando configures ambos valores en **Settings > Secrets and variables > Actions**, cada push a \`main\` o ejecución manual (\`workflow_dispatch\`) sincronizará automáticamente el Space Docker en el puerto \`7860\`."
+              echo "Cuando configures ambos valores en **Settings > Secrets and variables > Actions**, cada push a \`main\` o ejecución manual (\`workflow_dispatch\`) sincronizará automáticamente el Space gratuito con SDK **Gradio** (\`hf_app.py\`)."
             } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
@@ -91,14 +91,24 @@ jobs:
           frontmatter = "\n".join([
               "---",
               "title: NormaVial",
-              "colorFrom: blue",
-              "colorTo: slate",
-              "sdk: docker",
-              "app_port: 7860",
+              "colorFrom: yellow",
+              "colorTo: red",
+              "sdk: gradio",
+              "sdk_version: 5.29.0",
+              "app_file: hf_app.py",
               "short_description: Asistente RAG de normativa oficial de transito del Peru",
               "license: mit",
               "pinned: false",
               "---",
+              "",
+          ])
+
+          hf_requirements = "\n".join([
+              "pymupdf>=1.24.0",
+              "numpy>=1.26.0",
+              "scikit-learn>=1.5.0",
+              "pandas>=2.2.0",
+              "httpx>=0.27.0",
               "",
           ])
 
@@ -111,12 +121,17 @@ jobs:
                       continue
                   if any(rel == prefix or prefix in rel.parents for prefix in exclude_rel_prefixes):
                       continue
+                  if path.name in {"Dockerfile", "app.py"} or rel.parts[0] == ".streamlit":
+                      continue
                   if path.is_file():
                       if path.suffix in {".log", ".pyc"} or path.name == ".env":
                           continue
                       dest = stage_root / rel
                       dest.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copy2(path, dest)
+
+              # Lightweight requirements for Gradio Spaces runtime (Gradio already preinstalled)
+              (stage_root / "requirements.txt").write_text(hf_requirements, encoding="utf-8")
 
               readme_path = stage_root / "README.md"
               readme_body = readme_path.read_text(encoding="utf-8") if readme_path.exists() else "# NormaVial\n"
@@ -128,9 +143,10 @@ jobs:
                   folder_path=str(stage_root),
                   repo_id=space_repo,
                   repo_type="space",
-                  commit_message=f"Deploy NormaVial from GitHub Actions ({commit_sha})",
+                  commit_message=f"Deploy NormaVial (Gradio) from GitHub Actions ({commit_sha})",
                   delete_patterns=[
                       "*.py",
+                      "Dockerfile",
                       "rag/*.py",
                       "data/corpus/*",
                       "data/eval/*",
@@ -144,5 +160,5 @@ jobs:
                   fh.write("## Despliegue completado en Hugging Face Spaces\n\n")
                   fh.write(f"- Space: https://huggingface.co/spaces/{space_repo}\n")
                   fh.write(f"- Commit origen: `{commit_sha}`\n")
-                  fh.write("- SDK: `docker` (puerto `7860`)\n")
+                  fh.write("- SDK: `gradio` (nivel gratuito CPU Básica, `app_file: hf_app.py`)\n")
           PY

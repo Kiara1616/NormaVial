@@ -135,3 +135,32 @@ def test_streamlit_apptest_renders_and_handles_callbacks() -> None:
     assert not at.exception
     assert at.session_state["last_response"] is not None
     assert at.session_state["last_response"].status == "abstained"
+
+
+def test_hf_gradio_app_compiles_no_emojis_and_answers() -> None:
+    hf_path = PROJECT_ROOT / "hf_app.py"
+    assert hf_path.exists(), "Falta hf_app.py para Hugging Face Spaces (Gradio)"
+    py_compile.compile(str(hf_path), doraise=True)
+
+    source = hf_path.read_text(encoding="utf-8")
+    assert _EMOJI_PATTERN.findall(source) == []
+
+    import hf_app
+
+    ans_ok, chunks_ok = hf_app.answer_question(
+        "¿Cuáles son los límites máximos de velocidad en zonas urbanas?",
+        "Todas las normas (4)",
+    )
+    assert "Respaldado en normativa" in ans_ok
+    assert "gob.pe" in ans_ok.lower()
+    assert "Fragmento #1" in chunks_ok
+
+    ans_ood, _ = hf_app.answer_question("¿Cómo se prepara el ceviche?", "Todas las normas (4)")
+    assert "Sin respaldo en el corpus" in ans_ood
+
+    exp_html = hf_app.explore_corpus("Todas las normas (4)", "M20")
+    assert "M20" in exp_html
+
+    meth_html = hf_app.render_methodology_html()
+    assert "Híbrido RRF" in meth_html
+    assert "915" in meth_html
