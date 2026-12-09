@@ -9,6 +9,8 @@ Este documento resume el estado de cada requisito de la **Actividad Grupal 01-U3
 - **Nombre del proyecto:** NormaVial — Asistente RAG de Normativa Oficial de Tránsito del Perú
 - **Continuidad académica:** Extensión normativa de [`Kiara1616/ViaSegura`](https://github.com/Kiara1616/ViaSegura)
 - **Repositorio público:** `https://github.com/Kiara1616/NormaVial`
+- **Aplicación en vivo (Hugging Face Spaces):** `https://huggingface.co/spaces/kiarakiu/NormaVial`
+- **Aplicación en vivo (Streamlit Community Cloud):** `https://normavial-peru.streamlit.app/`
 - **Corpus oficial auditado:** 4 normas del MTC y Congreso de la República (`D.S. N° 016-2009-MTC`, `D.S. N° 007-2016-MTC`, `D.S. N° 025-2021-MTC`, `Ley N° 27181`), 195 páginas oficiales, 915 chunks verificados y 74 códigos únicos de infracción (`M/G/L`).
 - **Métricas reales verificadas (`data/eval/eval_report.json`):**
   - `Recall@1` (Híbrido RRF): `0.8750` (14/16) — mejora de `+18.75 pp` frente a BM25 solo (`0.6875`) y `+25.00 pp` frente a Semántico solo (`0.6250`).
@@ -29,7 +31,7 @@ Este documento resume el estado de cada requisito de la **Actividad Grupal 01-U3
 | 1 | **Artículo técnico publicado** (Dev.to / Medium / Hashnode) explicando arquitectura RAG, limpieza del corpus, ablación y despliegue | [`ARTICLE_DRAFT.md`](../ARTICLE_DRAFT.md) (listo para Dev.to, 0 emojis, cifras reales auditadas) | Listo | Publicar en Dev.to y registrar la URL en `LINKS_TEMPLATE.txt` |
 | 2 | **Repositorio público en GitHub** con código modular, tests y documentación | [`README.md`](../README.md), [`rag/`](../rag/), [`tests/`](../tests/), [`docs/ARQUITECTURA_RAG.md`](ARQUITECTURA_RAG.md), [`docs/EVALUACION_RAG.md`](EVALUACION_RAG.md), [`LICENSE`](../LICENSE) | Listo | Verificar visibilidad pública en `https://github.com/Kiara1616/NormaVial` |
 | 3 | **Despliegue automatizado (CI/CD + Contenedor)** | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), [`.github/workflows/deploy-hf.yml`](../.github/workflows/deploy-hf.yml), [`Dockerfile`](../Dockerfile) | Listo | Verificar ejecución en verde en GitHub Actions y configurar `HF_TOKEN` + `HF_SPACE_REPO` |
-| 4 | **Aplicación en vivo en entorno Cloud / SaaS público** | [`app.py`](../app.py), [`.streamlit/config.toml`](../.streamlit/config.toml), [`Dockerfile`](../Dockerfile) (puerto `7860`) | Listo | Confirmar URL activa en Hugging Face Spaces (`https://huggingface.co/spaces/Kiara1616/NormaVial`) y/o Streamlit Community Cloud |
+| 4 | **Aplicación en vivo en entorno Cloud / SaaS público** | [`hf_app.py`](../hf_app.py) (Gradio en HF Spaces), [`app.py`](../app.py) (Streamlit Cloud), [`Dockerfile`](../Dockerfile) | Desplegado | En vivo en [`https://huggingface.co/spaces/kiarakiu/NormaVial`](https://huggingface.co/spaces/kiarakiu/NormaVial) y [`https://normavial-peru.streamlit.app/`](https://normavial-peru.streamlit.app/) |
 | 5 | **Video explicativo (duración máxima 5:00 min)** con demo en vivo | [`VIDEO_SCRIPT.md`](../VIDEO_SCRIPT.md) (guion cronometrado exacto de `5:00`) | Guion listo | Grabar video <= 5:00 min, subir a YouTube (No listado o Público) y copiar URL |
 | 6 | **Registro de enlaces y entrega final (Telegram + ZIP)** | [`LINKS_TEMPLATE.txt`](../LINKS_TEMPLATE.txt) | Plantilla lista | Completar todas las URLs reales, enviar al grupo de Telegram y empaquetar el `.zip` de entrega |
 

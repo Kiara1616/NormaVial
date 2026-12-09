@@ -7,7 +7,7 @@
 - Pestañas abiertas en orden:
   1. Repositorio `https://github.com/Kiara1616/NormaVial`
   2. `data/corpus/corpus_manifest.json` y `docs/EVALUACION_RAG.md` (o VS Code en pantalla limpia)
-  3. Aplicación **NormaVial** en vivo (`https://huggingface.co/spaces/Kiara1616/NormaVial` o `http://localhost:7860`)
+  3. Aplicación **NormaVial** en vivo (`https://huggingface.co/spaces/kiarakiu/NormaVial` y/o `https://normavial-peru.streamlit.app/`)
   4. Pestaña **Actions** en GitHub (`ci.yml` y `deploy-hf.yml`)
 
 ---
@@ -82,12 +82,12 @@
 **[EN PANTALLA]**
 - Pestaña **GitHub Actions** del repositorio mostrando el workflow `NormaVial CI` (`.github/workflows/ci.yml`) en verde con ambos jobs (`rag-quality-and-tests` y `docker-build-check`).
 - Mostrar brevemente `.github/workflows/deploy-hf.yml` y `Dockerfile` (puerto `7860`).
-- Mostrar la URL pública activa en **Hugging Face Spaces** (o Streamlit Community Cloud).
+- Mostrar la URL pública activa en **Hugging Face Spaces** (`https://huggingface.co/spaces/kiarakiu/NormaVial`) y **Streamlit Community Cloud** (`https://normavial-peru.streamlit.app/`).
 
 **[LOCUCIÓN]**
 > Todo el ciclo de calidad y despliegue está automatizado. Como versionamos los 915 chunks auditados en `chunks.jsonl`, cada `push` o `pull request` a `main` dispara **GitHub Actions**: el workflow `ci.yml` instala Python 3.12, reconstruye el índice híbrido desde cero en menos de diez segundos, ejecuta `python -m rag.evaluate`, verifica automáticamente los gates de calidad (`Recall@5 >= 0,85`, `Abstention Accuracy == 1,0` y `Citation Rate == 1,0`), corre toda la suite `pytest` y valida la construcción de la imagen Docker en el puerto `7860`.
 >
-> A la par, `deploy-hf.yml` sincroniza automáticamente el contenedor hacia **Hugging Face Spaces** inyectando el encabezado YAML de Spaces en tiempo de despliegue, dejando la aplicación pública lista sin requerir credenciales del visitante.
+> A la par, `deploy-hf.yml` sincroniza automáticamente la app Gradio hacia **Hugging Face Spaces** inyectando el encabezado YAML de Spaces en tiempo de despliegue, y el repositorio también alimenta la versión de **Streamlit Community Cloud**, dejando ambas disponibles sin requerir credenciales del visitante.
 
 ---
 

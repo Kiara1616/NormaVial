@@ -19,11 +19,11 @@ PROYECTO: NormaVial — Asistente RAG de Normativa Oficial de Tránsito del Per�
 - Workflows CI/CD (GitHub Actions):
   https://github.com/Kiara1616/NormaVial/actions
 
-- Aplicación pública en vivo (Hugging Face Spaces - Docker):
-  https://huggingface.co/spaces/Kiara1616/NormaVial
+- Aplicación pública en vivo (Hugging Face Spaces - Gradio, despliegue automatizado):
+  https://huggingface.co/spaces/kiarakiu/NormaVial
 
-- Aplicación pública alternativa (Streamlit Community Cloud, si aplica):
-  [COMPLETAR_O_ELIMINAR: https://normavial.streamlit.app]
+- Aplicación pública en vivo (Streamlit Community Cloud):
+  https://normavial-peru.streamlit.app/
 
 - Artículo técnico publicado (Dev.to / Medium / Hashnode):
   [COMPLETAR_URL_ARTICULO_DEVTO]

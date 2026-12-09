@@ -14,9 +14,10 @@ Al inspeccionar el PDF del **D.S. N° 025-2021-MTC** descargado directamente de 
 
 Así nació **NormaVial**, la continuación natural de mi proyecto anterior [VíaSegura](https://github.com/Kiara1616/ViaSegura). Mientras VíaSegura permite explorar la siniestralidad vial observada en el país, NormaVial responde la pregunta complementaria: qué dice exactamente la norma oficial vigente sobre límites de velocidad, infracciones, licencias, alcoholemia, SOAT y competencias institucionales, siempre con cita verificable por norma, artículo y página, y con una regla explícita para abstenerse cuando la pregunta no tiene sustento en el corpus.
 
+- [Aplicación en vivo en Hugging Face Spaces](https://huggingface.co/spaces/kiarakiu/NormaVial)
+- [Aplicación en vivo en Streamlit Community Cloud](https://normavial-peru.streamlit.app/)
 - [Código fuente en GitHub](https://github.com/Kiara1616/NormaVial)
 - [Workflows de GitHub Actions](https://github.com/Kiara1616/NormaVial/actions)
-- [Aplicación en vivo](https://huggingface.co/spaces/Kiara1616/NormaVial)
 - [Portal de normas del MTC](https://www.gob.pe/mtc)
 
 ---
@@ -64,7 +65,8 @@ En proyectos previos aprendí que meter ingesta, recuperación, evaluación y vi
 ```text
 NormaVial/
 |-- app.py                         # Interfaz web Streamlit (3 pestanas + tema claro/oscuro)
-|-- Dockerfile                     # Contenedor Python 3.12-slim listo para HF Spaces (puerto 7860)
+|-- hf_app.py                      # Interfaz web Gradio para Hugging Face Spaces (nivel gratuito)
+|-- Dockerfile                     # Contenedor Python 3.12-slim reproducible (puerto 7860)
 |-- requirements.txt               # Dependencias de ejecucion (CPU ligero)
 |-- requirements-dev.txt           # Dependencias de pruebas (pytest)
 |-- rag/
@@ -182,9 +184,11 @@ Una decisión práctica de repositorio fue mantener versionados en Git `data/cor
 
 ## Del repositorio a la nube pública (Hugging Face Spaces y Streamlit)
 
-El contenedor en `Dockerfile` usa `python:3.12-slim`, ejecuta como usuario no privilegiado (`UID 1000`, requisito estándar de Hugging Face Spaces), preconstruye el índice durante el `docker build` (`RUN python -m rag.retriever --build`) y levanta Streamlit en el puerto `7860`.
+Para publicar la aplicación en la nube pública sin depender de planes de pago, separé el núcleo RAG (`rag/`) de dos interfaces ligeras que comparten exactamente el mismo motor de recuperación, citas y abstención:
 
-Para automatizar la publicación hacia Hugging Face Spaces añadí `.github/workflows/deploy-hf.yml`. Si el repositorio tiene configurados el secreto `HF_TOKEN` y la variable `HF_SPACE_REPO`, el workflow prepara un directorio temporal, antepone el encabezado YAML de Spaces (`sdk: docker`, `app_port: 7860`) al `README.md` y sincroniza el proyecto mediante `huggingface_hub`. Si esas credenciales aún no existen en el fork o repositorio, el workflow termina limpio dejando instrucciones en el resumen de ejecución sin romper el estado del repositorio. Como alternativa directa, la misma base de código se despliega también en Streamlit Community Cloud apuntando a `app.py`.
+- **Hugging Face Spaces ([kiarakiu/NormaVial](https://huggingface.co/spaces/kiarakiu/NormaVial)):** como el SDK Docker pasó a requerir plan de pago en Spaces, publiqué una interfaz dedicada en `hf_app.py` con el **SDK gratuito de Gradio**. El workflow `.github/workflows/deploy-hf.yml` sincroniza el proyecto automáticamente en cada `push` a `main`, anteponiendo el encabezado YAML de Spaces (`sdk: gradio`, `app_file: hf_app.py`) con `HF_TOKEN` y `HF_SPACE_REPO`.
+- **Streamlit Community Cloud ([normavial-peru.streamlit.app](https://normavial-peru.streamlit.app/)):** conectado directamente a la rama `main` y a `app.py`, reconstruyendo el índice híbrido desde `data/corpus/chunks.jsonl` en el primer arranque.
+- **Contenedor reproducible (`Dockerfile`):** usa `python:3.12-slim` como usuario no privilegiado (`UID 1000`), preconstruye el índice durante `docker build` y levanta Streamlit en el puerto `7860`, validado en cada corrida de GitHub Actions.
 
 ---
 

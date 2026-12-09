@@ -4,9 +4,16 @@
 [![Deploy to Hugging Face Spaces](https://github.com/Kiara1616/NormaVial/actions/workflows/deploy-hf.yml/badge.svg)](https://github.com/Kiara1616/NormaVial/actions/workflows/deploy-hf.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](https://www.python.org/downloads/)
-[![Streamlit](https://img.shields.io/badge/App-Streamlit%20%7C%20HF%20Spaces-FF4B4B.svg)](https://huggingface.co/spaces/Kiara1616/NormaVial)
+[![Hugging Face Spaces](https://img.shields.io/badge/Hugging%20Face-NormaVial-F59E0B.svg)](https://huggingface.co/spaces/kiarakiu/NormaVial)
+[![Streamlit App](https://img.shields.io/badge/Streamlit-normavial--peru-EA580C.svg)](https://normavial-peru.streamlit.app/)
 
 **NormaVial** es un sistema **Retrieval-Augmented Generation (RAG)** verificable para consultar la normativa oficial de tránsito terrestre del Perú (**D.S. N° 016-2009-MTC**, **D.S. N° 007-2016-MTC**, **D.S. N° 025-2021-MTC** y **Ley N° 27181**). Cada respuesta exige respaldo textual recuperado de los documentos oficiales del Estado Peruano, cita explícitamente **`[Norma · Artículo · Pág.]`** con enlace directo a `gob.pe`, y activa una **abstención explícita** cuando una consulta está fuera de dominio o carece de sustento suficiente.
+
+## Aplicación en Vivo
+
+- **Hugging Face Spaces (Gradio · despliegue automatizado):** [https://huggingface.co/spaces/kiarakiu/NormaVial](https://huggingface.co/spaces/kiarakiu/NormaVial)
+- **Streamlit Community Cloud (`app.py`):** [https://normavial-peru.streamlit.app/](https://normavial-peru.streamlit.app/)
+- **Workflows CI/CD (GitHub Actions):** [https://github.com/Kiara1616/NormaVial/actions](https://github.com/Kiara1616/NormaVial/actions)
 
 > **Continuidad con VíaSegura:** NormaVial extiende el ecosistema iniciado en [`Kiara1616/ViaSegura`](https://github.com/Kiara1616/ViaSegura). Mientras VíaSegura analiza siniestralidad vial observada en territorio peruano, NormaVial permite consultar en segundos el marco legal vigente que regula límites de velocidad, infracciones, sistema por puntos, licencias de conducir, SOAT y competencias institucionales.
 
@@ -152,20 +159,22 @@ Nunca guardes claves en el repositorio; configúralas únicamente en variables l
 
 ## Despliegue en la Nube Pública
 
-### Opción A — Hugging Face Spaces (Docker, automatizado)
+### Opción A — Hugging Face Spaces (Gradio gratuito, automatizado)
 
-1. Crea un Space en Hugging Face seleccionando **SDK: Docker** (por ejemplo, `Kiara1616/NormaVial`).
-2. En este repositorio de GitHub, configura en **Settings > Secrets and variables > Actions**:
-   - **Secret** `HF_TOKEN`: token de Hugging Face con permiso **Write**.
-   - **Variable** `HF_SPACE_REPO`: identificador del Space (por ejemplo, `Kiara1616/NormaVial`).
-3. El workflow [`.github/workflows/deploy-hf.yml`](.github/workflows/deploy-hf.yml) inyecta automáticamente el encabezado YAML de Spaces (`sdk: docker`, `app_port: 7860`) en un directorio temporal y sincroniza el código en cada `push` a `main` o ejecución manual (`workflow_dispatch`).
-4. Opcionalmente agrega `GROQ_API_KEY` o `GEMINI_API_KEY` en **Settings > Variables and secrets** del Space; sin ellos, el Space opera de inmediato en **Modo Extractivo Verificado**.
+- **URL en vivo:** [https://huggingface.co/spaces/kiarakiu/NormaVial](https://huggingface.co/spaces/kiarakiu/NormaVial)
+- **Interfaz publicada:** [`hf_app.py`](hf_app.py) (Gradio SDK con las 3 vistas: *Consultar Norma*, *Explorar Normas* y *Metodología y Evaluación*).
+- **Automatización:** en cada `push` a `main` o ejecución manual (`workflow_dispatch`), el workflow [`.github/workflows/deploy-hf.yml`](.github/workflows/deploy-hf.yml) inyecta el encabezado YAML de Spaces (`sdk: gradio`, `app_file: hf_app.py`), construye `requirements.txt` compatible con el Space y sincroniza el repositorio hacia `kiarakiu/NormaVial` usando el secreto `HF_TOKEN` y la variable `HF_SPACE_REPO`.
+- **Modo sin claves:** si no se configuran `GROQ_API_KEY` o `GEMINI_API_KEY` en *Settings > Variables and secrets* del Space, opera de inmediato en **Modo Extractivo Verificado**.
 
 ### Opción B — Streamlit Community Cloud
 
-1. Conecta `Kiara1616/NormaVial` en [share.streamlit.io](https://share.streamlit.io/).
-2. Selecciona rama `main`, archivo principal `app.py` y Python `3.12`.
-3. La aplicación reconstruye automáticamente el índice híbrido en memoria/disco desde `data/corpus/chunks.jsonl` en el primer arranque (~8–9 s, <120 MB RAM).
+- **URL en vivo:** [https://normavial-peru.streamlit.app/](https://normavial-peru.streamlit.app/)
+- **Interfaz publicada:** [`app.py`](app.py) conectada a `Kiara1616/NormaVial` (rama `main`, Python `3.12`), con alternancia de tema claro/oscuro, panel de citas verificables y explorador de los 915 chunks.
+- **Arranque rápido:** reconstruye automáticamente el índice híbrido determinista desde `data/corpus/chunks.jsonl` (~8–9 s, <120 MB RAM).
+
+### Opción C — Contenedor Docker reproducible
+
+- [`Dockerfile`](Dockerfile) empaqueta `app.py` sobre `python:3.12-slim` (usuario no privilegiado `UID 1000`, puerto `7860`, índice preconstruido durante `docker build`) y se verifica en cada ejecución de [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ---
 
