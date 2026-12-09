@@ -16,6 +16,18 @@ from typing import Any
 
 import gradio as gr
 
+try:
+    import spaces  # Disponible automáticamente en Hugging Face Spaces ZeroGPU
+except ImportError:  # pragma: no cover - entorno local/CI sin GPU
+    class _SpacesFallback:
+        @staticmethod
+        def GPU(fn=None, **_kwargs):
+            if fn is not None:
+                return fn
+            return lambda f: f
+
+    spaces = _SpacesFallback()  # type: ignore[assignment]
+
 from rag.generator import Citation, RagResponse
 from rag.pipeline import NormaVialPipeline
 from rag.retriever import (
@@ -193,6 +205,7 @@ def _render_chunks_html(retrieved_chunks: list[RetrievedChunk], abstained: bool)
     return intro + "".join(cards)
 
 
+@spaces.GPU
 def answer_question(question: str, norm_label: str) -> tuple[str, str]:
     """Ejecuta consulta RAG y devuelve (HTML de respuesta + citas, HTML de fragmentos)."""
     cleaned = (question or "").strip()
