@@ -361,7 +361,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 
 .block-container {{
     max-width: 1120px !important;
-    padding-top: 1.25rem !important;
+    padding-top: 3.25rem !important;
     padding-bottom: 3rem !important;
 }}
 
@@ -372,6 +372,27 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 
 .stApp [data-testid="stCaptionContainer"] p {{
     color: var(--nv-muted) !important;
+}}
+
+.stApp .nv-hero, .stApp .nv-hero h1, .stApp .nv-hero span, .stApp .nv-hero a {{
+    color: #FFFFFF !important;
+}}
+
+.stApp .nv-hero .nv-hero-subtitle {{
+    color: rgba(254, 243, 199, 0.94) !important;
+}}
+
+.stApp .stButton > button[kind="primary"],
+.stApp .stButton > button[kind="primary"] p,
+.stApp .stButton > button[kind="primary"] span {{
+    color: var(--nv-btn-primary-text) !important;
+}}
+
+.stApp [data-testid="stSelectbox"] *,
+.stApp [data-baseweb="select"] *,
+.stApp [data-baseweb="select"] input {{
+    color: var(--nv-text) !important;
+    -webkit-text-fill-color: var(--nv-text) !important;
 }}
 
 /* Botones Streamlit */
@@ -1110,20 +1131,18 @@ def _render_retrieved_chunks_expander(
                 )
                 codes_html = f'<div class="nv-code-tags">{tags}</div>'
 
-            st.markdown(
-                f"""
-<div class="nv-chunk-card">
-    <div class="nv-chunk-header">
-        <div class="nv-chunk-title">Fragmento #{rc.rank} · {norma} · {articulo}</div>
-        <a class="nv-link" href="{url_oficial}" target="_blank" rel="noopener noreferrer">{page_str} · Gob.pe ↗</a>
-    </div>
-    <div class="nv-chunk-sub">{seccion}</div>
-    {codes_html}
-    <pre class="nv-chunk-text">{texto}</pre>
-</div>
-""",
-                unsafe_allow_html=True,
+            card_html = (
+                f'<div class="nv-chunk-card">'
+                f'<div class="nv-chunk-header">'
+                f'<div class="nv-chunk-title">Fragmento #{rc.rank} · {norma} · {articulo}</div>'
+                f'<a class="nv-link" href="{url_oficial}" target="_blank" rel="noopener noreferrer">{page_str} · Gob.pe ↗</a>'
+                f'</div>'
+                f'<div class="nv-chunk-sub">{seccion}</div>'
+                f'{codes_html}'
+                f'<pre class="nv-chunk-text">{texto}</pre>'
+                f'</div>'
             )
+            st.markdown(card_html, unsafe_allow_html=True)
 
 
 def _render_response_block(resp: RagResponse, norm_filter_label: str) -> None:
@@ -1326,20 +1345,18 @@ def _render_explorer_tab(chunks: list[dict[str, Any]]) -> None:
             )
             codes_html = f'<div class="nv-code-tags">{tags}</div>'
 
-        st.markdown(
-            f"""
-<div class="nv-chunk-card">
-    <div class="nv-chunk-header">
-        <div class="nv-chunk-title">{norma} · {articulo}</div>
-        <a class="nv-link" href="{url_oficial}" target="_blank" rel="noopener noreferrer">{page_str} · Gob.pe ↗</a>
-    </div>
-    <div class="nv-chunk-sub">{seccion}</div>
-    {codes_html}
-    <pre class="nv-chunk-text">{texto}</pre>
-</div>
-""",
-            unsafe_allow_html=True,
+        card_html = (
+            f'<div class="nv-chunk-card">'
+            f'<div class="nv-chunk-header">'
+            f'<div class="nv-chunk-title">{norma} · {articulo}</div>'
+            f'<a class="nv-link" href="{url_oficial}" target="_blank" rel="noopener noreferrer">{page_str} · Gob.pe ↗</a>'
+            f'</div>'
+            f'<div class="nv-chunk-sub">{seccion}</div>'
+            f'{codes_html}'
+            f'<pre class="nv-chunk-text">{texto}</pre>'
+            f'</div>'
         )
+        st.markdown(card_html, unsafe_allow_html=True)
 
 
 def _render_methodology_tab(manifest: dict[str, Any], eval_report: dict[str, Any]) -> None:
@@ -1395,40 +1412,25 @@ def _render_methodology_tab(manifest: dict[str, Any], eval_report: dict[str, Any
         sha256_full = str(doc.get("sha256", ""))
         sha256_short = html.escape(f"{sha256_full[:16]}...") if len(sha256_full) > 16 else html.escape(sha256_full)
         source_rows.append(
-            f"""
-<tr>
-    <td><strong>{norma}</strong></td>
-    <td>{titulo}</td>
-    <td>{paginas}</td>
-    <td>{doc_chunks}</td>
-    <td><a class="nv-link" href="{url_oficial}" target="_blank" rel="noopener noreferrer">Gob.pe ↗</a></td>
-    <td><span class="nv-mono" title="{html.escape(sha256_full)}">{sha256_short}</span></td>
-</tr>
-"""
+            f'<tr>'
+            f'<td><strong>{norma}</strong></td>'
+            f'<td>{titulo}</td>'
+            f'<td>{paginas}</td>'
+            f'<td>{doc_chunks}</td>'
+            f'<td><a class="nv-link" href="{url_oficial}" target="_blank" rel="noopener noreferrer">Gob.pe ↗</a></td>'
+            f'<td><span class="nv-mono" title="{html.escape(sha256_full)}">{sha256_short}</span></td>'
+            f'</tr>'
         )
 
-    st.markdown(
-        f"""
-<div class="nv-table-wrap">
-    <table class="nv-table">
-        <thead>
-            <tr>
-                <th>Norma</th>
-                <th>Descripción</th>
-                <th>Páginas</th>
-                <th>Fragmentos</th>
-                <th>Enlace oficial</th>
-                <th>SHA-256</th>
-            </tr>
-        </thead>
-        <tbody>
-            {"".join(source_rows)}
-        </tbody>
-    </table>
-</div>
-""",
-        unsafe_allow_html=True,
+    sources_table_html = (
+        '<div class="nv-table-wrap"><table class="nv-table">'
+        '<thead><tr>'
+        '<th>Norma</th><th>Descripción</th><th>Páginas</th><th>Fragmentos</th><th>Enlace oficial</th><th>SHA-256</th>'
+        '</tr></thead>'
+        f'<tbody>{"".join(source_rows)}</tbody>'
+        '</table></div>'
     )
+    st.markdown(sources_table_html, unsafe_allow_html=True)
 
     # Tabla de evaluación de recuperación (Ablación)
     st.markdown(
@@ -1440,16 +1442,14 @@ def _render_methodology_tab(manifest: dict[str, Any], eval_report: dict[str, Any
     for row in ablation_rows:
         row_cls = ' class="nv-row-active"' if row["active"] == "true" else ""
         ablation_html_rows.append(
-            f"""
-<tr{row_cls}>
-    <td>{html.escape(row["label"])}</td>
-    <td>{html.escape(row["recall_at_1"])}</td>
-    <td>{html.escape(row["recall_at_3"])}</td>
-    <td>{html.escape(row["recall_at_5"])}</td>
-    <td>{html.escape(row["mrr_at_5"])}</td>
-    <td>{html.escape(row["mean_latency_ms"])}</td>
-</tr>
-"""
+            f'<tr{row_cls}>'
+            f'<td>{html.escape(row["label"])}</td>'
+            f'<td>{html.escape(row["recall_at_1"])}</td>'
+            f'<td>{html.escape(row["recall_at_3"])}</td>'
+            f'<td>{html.escape(row["recall_at_5"])}</td>'
+            f'<td>{html.escape(row["mrr_at_5"])}</td>'
+            f'<td>{html.escape(row["mean_latency_ms"])}</td>'
+            f'</tr>'
         )
 
     total_q = int(summary.get("total_questions", 20))
@@ -1457,28 +1457,15 @@ def _render_methodology_tab(manifest: dict[str, Any], eval_report: dict[str, Any
     ood_q = int(summary.get("out_of_domain_questions", 4))
     false_abs = float(summary.get("false_abstention_rate", 0.0)) * 100
 
-    st.markdown(
-        f"""
-<div class="nv-table-wrap">
-    <table class="nv-table">
-        <thead>
-            <tr>
-                <th>Estrategia de recuperación</th>
-                <th>Recall@1</th>
-                <th>Recall@3</th>
-                <th>Recall@5</th>
-                <th>MRR@5</th>
-                <th>Latencia media</th>
-            </tr>
-        </thead>
-        <tbody>
-            {"".join(ablation_html_rows)}
-        </tbody>
-    </table>
-</div>
-""",
-        unsafe_allow_html=True,
+    ablation_table_html = (
+        '<div class="nv-table-wrap"><table class="nv-table">'
+        '<thead><tr>'
+        '<th>Estrategia de recuperación</th><th>Recall@1</th><th>Recall@3</th><th>Recall@5</th><th>MRR@5</th><th>Latencia media</th>'
+        '</tr></thead>'
+        f'<tbody>{"".join(ablation_html_rows)}</tbody>'
+        '</table></div>'
     )
+    st.markdown(ablation_table_html, unsafe_allow_html=True)
     st.caption(
         f"Benchmark reproducible de {total_q} consultas ({in_dom_q} en dominio y {ood_q} fuera de dominio): "
         f"citas verificadas {citation_rate:.0f} %, precisión de abstención {abstention_acc:.0f} % y "
