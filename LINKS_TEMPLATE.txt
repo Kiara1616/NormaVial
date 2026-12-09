@@ -1,0 +1,65 @@
+================================================================================
+ACTIVIDAD GRUPAL 01-U3: RETRIEVAL-AUGMENTED GENERATION (RAG)
+PROYECTO: NormaVial — Asistente RAG de Normativa Oficial de Tránsito del Perú
+================================================================================
+
+1. DATOS DEL EQUIPO / PROYECTO
+- Proyecto: NormaVial
+- Continuidad de: ViaSegura (https://github.com/Kiara1616/ViaSegura)
+- Integrantes:
+  - [COMPLETAR: Nombre completo 1]
+  - [COMPLETAR: Nombre completo 2]
+  - [COMPLETAR: Nombre completo 3]
+- Fecha de entrega: [COMPLETAR: DD/MM/2026]
+
+2. ENLACES OBLIGATORIOS DE LA ENTREGA
+- Repositorio público (GitHub):
+  https://github.com/Kiara1616/NormaVial
+
+- Workflows CI/CD (GitHub Actions):
+  https://github.com/Kiara1616/NormaVial/actions
+
+- Aplicación pública en vivo (Hugging Face Spaces - Docker):
+  https://huggingface.co/spaces/Kiara1616/NormaVial
+
+- Aplicación pública alternativa (Streamlit Community Cloud, si aplica):
+  [COMPLETAR_O_ELIMINAR: https://normavial.streamlit.app]
+
+- Artículo técnico publicado (Dev.to / Medium / Hashnode):
+  [COMPLETAR_URL_ARTICULO_DEVTO]
+
+- Video explicativo (máx. 5:00 min, YouTube Público o No Listado):
+  [COMPLETAR_URL_VIDEO_YOUTUBE]
+
+3. FUENTES OFICIALES INDEXADAS (ESTADO PERUANO / GOB.PE)
+- D.S. N° 016-2009-MTC (TUO del Reglamento Nacional de Tránsito):
+  https://www.gob.pe/institucion/mtc/normas-legales/9897-016-2009-mtc
+- D.S. N° 007-2016-MTC (Reglamento Nacional del Sistema de Emisión de Licencias de Conducir):
+  https://www.gob.pe/institucion/mtc/normas-legales/9961-007-2016-mtc
+- D.S. N° 025-2021-MTC (Sistema por Puntos y Modificatoria de Límites de Velocidad):
+  https://www.gob.pe/institucion/mtc/normas-legales/2026176-025-2021-mtc
+- Ley N° 27181 (Ley General de Transporte y Tránsito Terrestre):
+  https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/9868-27181
+
+4. RESUMEN DE MÉTRICAS VERIFICADAS (data/eval/eval_report.json)
+- Corpus oficial auditado: 4 normas, 195 páginas, 915 chunks, 74 códigos únicos M/G/L
+- Recuperación Híbrida RRF (BM25 + LSA 256d, k=60):
+  - Recall@1: 0.8750 (14/16)  [+18.75 pp vs BM25 solo, +25.00 pp vs Semántico solo]
+  - Recall@3: 1.0000 (16/16)
+  - Recall@5: 1.0000 (16/16)  [Gate >= 0.85: APROBADO]
+  - MRR@5:    0.9271
+  - Latencia media de recuperación: 3.64 ms (CPU)
+- Pipeline RAG extremo a extremo (20 preguntas: 16 en dominio + 4 fuera de dominio):
+  - Citation Rate:         1.0000 (16/16)
+  - Abstention Accuracy:   1.0000 (4/4)
+  - False Abstention Rate: 0.0000 (0/16)
+  - Latencia media extremo a extremo (modo extractivo): 9.10 ms
+
+5. CHECKLIST FINAL ANTES DE COMPRIMIR EN .ZIP Y ENVIAR A TELEGRAM
+[ ] Todas las URLs anteriores fueron probadas en una ventana de incógnito
+[ ] Artículo publicado y visible públicamente (borrador en ARTICLE_DRAFT.md)
+[ ] Video <= 5:00 min con audio claro y demo en vivo (guion en VIDEO_SCRIPT.md)
+[ ] GitHub Actions (ci.yml) en verde sobre rama main
+[ ] Enlaces enviados al grupo de Telegram del curso
+[ ] Este archivo guardado y comprimido en el .zip oficial de entrega
+================================================================================

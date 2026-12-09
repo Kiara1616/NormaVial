@@ -1,0 +1,938 @@
+{
+  "proyecto": "NormaVial",
+  "generado_utc": "2026-12-09T21:18:06Z",
+  "benchmark_version": "1.0",
+  "corpus_chunks": 915,
+  "corpus_sha256": "d8ae8f0a8d79716de47896718546eee505bf6d0e919a762d798d9552987043c7",
+  "ablation": {
+    "bm25": {
+      "mode": "bm25",
+      "evaluated_questions": 16,
+      "recall_at_1": 0.6875,
+      "recall_at_3": 0.9375,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.825,
+      "mean_latency_ms": 3.54,
+      "hits_at_1": 11,
+      "hits_at_3": 15,
+      "hits_at_5": 16,
+      "per_question": [
+        {
+          "id": "q01",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.72,
+          "top1_chunk_id": "vel_0014",
+          "top1_citation": "D.S. N° 025-2021-MTC · Artículo 162 · Pág. 3",
+          "top1_bm25": 43.307,
+          "top1_semantic": 0.786
+        },
+        {
+          "id": "q02",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 2.88,
+          "top1_chunk_id": "vel_0018",
+          "top1_citation": "D.S. N° 025-2021-MTC · Artículo 168-A · Pág. 3",
+          "top1_bm25": 12.972,
+          "top1_semantic": 0.3529
+        },
+        {
+          "id": "q03",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.26,
+          "top1_chunk_id": "vel_0024",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (M07–M20) · Pág. 4",
+          "top1_bm25": 70.727,
+          "top1_semantic": 0.6749
+        },
+        {
+          "id": "q04",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.75,
+          "top1_chunk_id": "vel_0028",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G20–G30) · Pág. 5",
+          "top1_bm25": 69.586,
+          "top1_semantic": 0.6379
+        },
+        {
+          "id": "q05",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 4.15,
+          "top1_chunk_id": "rnt_0122",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 87 · Pág. 31",
+          "top1_bm25": 18.796,
+          "top1_semantic": 0.3025
+        },
+        {
+          "id": "q06",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.15,
+          "top1_chunk_id": "vel_0030",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G59–G73) · Pág. 5",
+          "top1_bm25": 82.68,
+          "top1_semantic": 0.4829
+        },
+        {
+          "id": "q07",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.92,
+          "top1_chunk_id": "lic_0075",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 13 · Pág. 11",
+          "top1_bm25": 28.705,
+          "top1_semantic": 0.5233
+        },
+        {
+          "id": "q08",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.6,
+          "top1_chunk_id": "lic_0093",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 18 · Pág. 14",
+          "top1_bm25": 27.092,
+          "top1_semantic": 0.7175
+        },
+        {
+          "id": "q09",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 3.88,
+          "top1_chunk_id": "lic_0230",
+          "top1_citation": "D.S. N° 007-2016-MTC · Disposición Quinta · Pág. 30",
+          "top1_bm25": 14.318,
+          "top1_semantic": 0.3587
+        },
+        {
+          "id": "q10",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.17,
+          "top1_chunk_id": "lic_0010",
+          "top1_citation": "D.S. N° 007-2016-MTC · Cuadro de Infracciones (M40) · Pág. 3",
+          "top1_bm25": 71.431,
+          "top1_semantic": 0.655
+        },
+        {
+          "id": "q11",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.74,
+          "top1_chunk_id": "rnt_0349",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 307 · Pág. 82",
+          "top1_bm25": 22.384,
+          "top1_semantic": 0.6971
+        },
+        {
+          "id": "q12",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.82,
+          "top1_chunk_id": "rnt_0098",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 63 · Págs. 27–28",
+          "top1_bm25": 32.105,
+          "top1_semantic": 0.7587
+        },
+        {
+          "id": "q13",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 2.7,
+          "top1_chunk_id": "rnt_0342",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 302 · Pág. 81",
+          "top1_bm25": 21.247,
+          "top1_semantic": 0.4757
+        },
+        {
+          "id": "q14",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 5.52,
+          "top1_chunk_id": "rnt_0443",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 336 · Pág. 112",
+          "top1_bm25": 39.054,
+          "top1_semantic": 0.647
+        },
+        {
+          "id": "q15",
+          "expected_doc_id": "ley_27181",
+          "first_hit_rank": 5,
+          "hit_at_5": true,
+          "latency_ms": 4.6,
+          "top1_chunk_id": "ley_0027",
+          "top1_citation": "Ley N° 27181 · Artículo 18 · Pág. 8",
+          "top1_bm25": 19.604,
+          "top1_semantic": 0.5015
+        },
+        {
+          "id": "q16",
+          "expected_doc_id": "ley_27181",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 4.71,
+          "top1_chunk_id": "ley_0067",
+          "top1_citation": "Ley N° 27181 · Artículo 30 · Pág. 18",
+          "top1_bm25": 31.899,
+          "top1_semantic": 0.5289
+        }
+      ]
+    },
+    "semantic": {
+      "mode": "semantic",
+      "evaluated_questions": 16,
+      "recall_at_1": 0.625,
+      "recall_at_3": 0.875,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.7708,
+      "mean_latency_ms": 3.51,
+      "hits_at_1": 10,
+      "hits_at_3": 14,
+      "hits_at_5": 16,
+      "per_question": [
+        {
+          "id": "q01",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 5.44,
+          "top1_chunk_id": "vel_0014",
+          "top1_citation": "D.S. N° 025-2021-MTC · Artículo 162 · Pág. 3",
+          "top1_bm25": 43.307,
+          "top1_semantic": 0.786
+        },
+        {
+          "id": "q02",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 4.46,
+          "top1_chunk_id": "rnt_0190",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 163 · Pág. 46",
+          "top1_bm25": 5.228,
+          "top1_semantic": 0.7443
+        },
+        {
+          "id": "q03",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 4.08,
+          "top1_chunk_id": "vel_0024",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (M07–M20) · Pág. 4",
+          "top1_bm25": 70.727,
+          "top1_semantic": 0.6749
+        },
+        {
+          "id": "q04",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.96,
+          "top1_chunk_id": "vel_0028",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G20–G30) · Pág. 5",
+          "top1_bm25": 69.586,
+          "top1_semantic": 0.6379
+        },
+        {
+          "id": "q05",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.4,
+          "top1_chunk_id": "vel_0027",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G04–G18) · Págs. 4–5",
+          "top1_bm25": 17.712,
+          "top1_semantic": 0.5463
+        },
+        {
+          "id": "q06",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 4,
+          "hit_at_5": true,
+          "latency_ms": 3.21,
+          "top1_chunk_id": "vel_0055",
+          "top1_citation": "D.S. N° 025-2021-MTC · Artículo 9 · Pág. 8",
+          "top1_bm25": 9.797,
+          "top1_semantic": 0.5636
+        },
+        {
+          "id": "q07",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 3,
+          "hit_at_5": true,
+          "latency_ms": 2.93,
+          "top1_chunk_id": "lic_0074",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 12 · Pág. 11",
+          "top1_bm25": 25.784,
+          "top1_semantic": 0.8026
+        },
+        {
+          "id": "q08",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 2.85,
+          "top1_chunk_id": "lic_0074",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 12 · Pág. 11",
+          "top1_bm25": 19.187,
+          "top1_semantic": 0.7798
+        },
+        {
+          "id": "q09",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.65,
+          "top1_chunk_id": "lic_0094",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 19 · Pág. 14",
+          "top1_bm25": 12.766,
+          "top1_semantic": 0.6095
+        },
+        {
+          "id": "q10",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.14,
+          "top1_chunk_id": "lic_0010",
+          "top1_citation": "D.S. N° 007-2016-MTC · Cuadro de Infracciones (M40) · Pág. 3",
+          "top1_bm25": 71.431,
+          "top1_semantic": 0.655
+        },
+        {
+          "id": "q11",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.79,
+          "top1_chunk_id": "rnt_0349",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 307 · Pág. 82",
+          "top1_bm25": 22.384,
+          "top1_semantic": 0.6971
+        },
+        {
+          "id": "q12",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 2.75,
+          "top1_chunk_id": "rnt_0099",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 64 · Pág. 28",
+          "top1_bm25": 26.276,
+          "top1_semantic": 0.7701
+        },
+        {
+          "id": "q13",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.04,
+          "top1_chunk_id": "rnt_0339",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 301 · Pág. 80",
+          "top1_bm25": 19.635,
+          "top1_semantic": 0.682
+        },
+        {
+          "id": "q14",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 4.75,
+          "top1_chunk_id": "rnt_0437",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 336 · Pág. 110",
+          "top1_bm25": 32.436,
+          "top1_semantic": 0.6862
+        },
+        {
+          "id": "q15",
+          "expected_doc_id": "ley_27181",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.85,
+          "top1_chunk_id": "ley_0025",
+          "top1_citation": "Ley N° 27181 · Artículo 17 · Pág. 7",
+          "top1_bm25": 18.187,
+          "top1_semantic": 0.5669
+        },
+        {
+          "id": "q16",
+          "expected_doc_id": "ley_27181",
+          "first_hit_rank": 4,
+          "hit_at_5": true,
+          "latency_ms": 2.88,
+          "top1_chunk_id": "rnt_0310",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 286 · Pág. 72",
+          "top1_bm25": 16.771,
+          "top1_semantic": 0.8019
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "evaluated_questions": 16,
+      "recall_at_1": 0.875,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9271,
+      "mean_latency_ms": 3.64,
+      "hits_at_1": 14,
+      "hits_at_3": 16,
+      "hits_at_5": 16,
+      "per_question": [
+        {
+          "id": "q01",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.56,
+          "top1_chunk_id": "vel_0014",
+          "top1_citation": "D.S. N° 025-2021-MTC · Artículo 162 · Pág. 3",
+          "top1_bm25": 43.307,
+          "top1_semantic": 0.786
+        },
+        {
+          "id": "q02",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.37,
+          "top1_chunk_id": "vel_0015",
+          "top1_citation": "D.S. N° 025-2021-MTC · Artículo 163 · Pág. 3",
+          "top1_bm25": 12.281,
+          "top1_semantic": 0.7368
+        },
+        {
+          "id": "q03",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.67,
+          "top1_chunk_id": "vel_0024",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (M07–M20) · Pág. 4",
+          "top1_bm25": 70.727,
+          "top1_semantic": 0.6749
+        },
+        {
+          "id": "q04",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.95,
+          "top1_chunk_id": "vel_0028",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G20–G30) · Pág. 5",
+          "top1_bm25": 69.586,
+          "top1_semantic": 0.6379
+        },
+        {
+          "id": "q05",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.93,
+          "top1_chunk_id": "vel_0027",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G04–G18) · Págs. 4–5",
+          "top1_bm25": 17.712,
+          "top1_semantic": 0.5463
+        },
+        {
+          "id": "q06",
+          "expected_doc_id": "ds_025_2021_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.07,
+          "top1_chunk_id": "vel_0030",
+          "top1_citation": "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G59–G73) · Pág. 5",
+          "top1_bm25": 82.68,
+          "top1_semantic": 0.4829
+        },
+        {
+          "id": "q07",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 2,
+          "hit_at_5": true,
+          "latency_ms": 4.07,
+          "top1_chunk_id": "lic_0074",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 12 · Pág. 11",
+          "top1_bm25": 25.784,
+          "top1_semantic": 0.8026
+        },
+        {
+          "id": "q08",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.95,
+          "top1_chunk_id": "lic_0093",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 18 · Pág. 14",
+          "top1_bm25": 27.092,
+          "top1_semantic": 0.7175
+        },
+        {
+          "id": "q09",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.6,
+          "top1_chunk_id": "lic_0094",
+          "top1_citation": "D.S. N° 007-2016-MTC · Artículo 19 · Pág. 14",
+          "top1_bm25": 12.766,
+          "top1_semantic": 0.6095
+        },
+        {
+          "id": "q10",
+          "expected_doc_id": "ds_007_2016_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 2.77,
+          "top1_chunk_id": "lic_0010",
+          "top1_citation": "D.S. N° 007-2016-MTC · Cuadro de Infracciones (M40) · Pág. 3",
+          "top1_bm25": 71.431,
+          "top1_semantic": 0.655
+        },
+        {
+          "id": "q11",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.34,
+          "top1_chunk_id": "rnt_0349",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 307 · Pág. 82",
+          "top1_bm25": 22.384,
+          "top1_semantic": 0.6971
+        },
+        {
+          "id": "q12",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 4.98,
+          "top1_chunk_id": "rnt_0098",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 63 · Págs. 27–28",
+          "top1_bm25": 32.105,
+          "top1_semantic": 0.7587
+        },
+        {
+          "id": "q13",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 5.06,
+          "top1_chunk_id": "rnt_0337",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 301 · Pág. 79",
+          "top1_bm25": 20.911,
+          "top1_semantic": 0.6681
+        },
+        {
+          "id": "q14",
+          "expected_doc_id": "ds_016_2009_mtc",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 5.82,
+          "top1_chunk_id": "rnt_0443",
+          "top1_citation": "D.S. N° 016-2009-MTC · Artículo 336 · Pág. 112",
+          "top1_bm25": 39.054,
+          "top1_semantic": 0.647
+        },
+        {
+          "id": "q15",
+          "expected_doc_id": "ley_27181",
+          "first_hit_rank": 3,
+          "hit_at_5": true,
+          "latency_ms": 3.93,
+          "top1_chunk_id": "ley_0018",
+          "top1_citation": "Ley N° 27181 · Artículo 15 · Pág. 5",
+          "top1_bm25": 19.59,
+          "top1_semantic": 0.5664
+        },
+        {
+          "id": "q16",
+          "expected_doc_id": "ley_27181",
+          "first_hit_rank": 1,
+          "hit_at_5": true,
+          "latency_ms": 3.15,
+          "top1_chunk_id": "ley_0056",
+          "top1_citation": "Ley N° 27181 · Artículo 30 · Pág. 15",
+          "top1_bm25": 29.87,
+          "top1_semantic": 0.6657
+        }
+      ]
+    }
+  },
+  "pipeline_summary": {
+    "total_questions": 20,
+    "in_domain_questions": 16,
+    "out_of_domain_questions": 4,
+    "provider_evaluated": "extractive",
+    "citation_rate": 1.0,
+    "in_domain_answered": 16,
+    "in_domain_with_valid_citations": 16,
+    "abstention_accuracy": 1.0,
+    "ood_abstained": 4,
+    "false_abstention_rate": 0.0,
+    "false_abstentions": 0,
+    "mean_pipeline_latency_ms": 9.1
+  },
+  "quality_gates": {
+    "hybrid_recall_at_5_gte_0_85": true,
+    "abstention_accuracy_eq_1_0": true,
+    "false_abstention_rate_eq_0_0": true,
+    "citation_rate_eq_1_0": true,
+    "all_passed": true
+  },
+  "pipeline_details": [
+    {
+      "id": "q01",
+      "category": "velocidad",
+      "question": "¿Cuál es el límite máximo de velocidad en calles, jirones y avenidas de zona urbana?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 3,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 025-2021-MTC · Artículo 162 · Pág. 3",
+        "D.S. N° 016-2009-MTC · Artículo 162 · Pág. 46",
+        "D.S. N° 016-2009-MTC · Artículo 164 · Pág. 47"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 6.06,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 025-2021-MTC, D.S. N° 016-2009-MTC):\n\n- a) En zona urbana: 1. En Calles y Jirones: 30 km/h 2. En Avenidas: 50 km/h” [D.S. N° 025-2021-MTC · Artículo 162 · Pág. 3]\n- “Artículo 162.- Lím"
+    },
+    {
+      "id": "q02",
+      "category": "velocidad",
+      "question": "¿A qué velocidad máxima puedo manejar frente a un colegio o un hospital?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 025-2021-MTC · Artículo 163 · Pág. 3",
+        "D.S. N° 016-2009-MTC · Artículo 168-A · Pág. 48"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 64.57,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 025-2021-MTC, D.S. N° 016-2009-MTC):\n\n- b) En zonas residenciales: 50 km/h. c) En zonas escolares / hospitales: 30 km/h. [D.S. N° 025-2021-MTC · Artículo 163 · Pág. 3]\n- A las velocida"
+    },
+    {
+      "id": "q03",
+      "category": "infracciones",
+      "question": "¿Cuál es la multa y los puntos de la infracción M20 por exceso de velocidad?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 025-2021-MTC · Cuadro de Infracciones (M07–M20) · Pág. 4",
+        "D.S. N° 025-2021-MTC · Disposición Primera · Pág. 6"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 8.96,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 025-2021-MTC):\n\n- Código: M20 | Infracción: No respetar el límite máximo o minino de velocidad establecido, de acuerdo a los siguientes supuestos: | a) Superar el límite máximo estable"
+    },
+    {
+      "id": "q04",
+      "category": "infracciones",
+      "question": "¿Cuál es la infracción G28 y su multa por no usar cinturón de seguridad?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G20–G30) · Pág. 5",
+        "D.S. N° 016-2009-MTC · Disposición Octava · Pág. 118"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 6.38,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 025-2021-MTC, D.S. N° 016-2009-MTC):\n\n- Código: G.28 | Infracción: En vehículos de las categorías M y N, no llevar puesto el cinturón de seguridad y/o permitir que los ocupantes del ve"
+    },
+    {
+      "id": "q05",
+      "category": "infracciones",
+      "question": "¿Qué multa y puntos corresponden por manejar usando el celular con la mano?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 3,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G04–G18) · Págs. 4–5",
+        "D.S. N° 025-2021-MTC · Cuadro de Infracciones (M41–G02) · Pág. 4",
+        "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G59–G73) · Pág. 5"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 9.1,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 025-2021-MTC):\n\n- Código: G.18 | Infracción: a) Conducir un vehículo sin que ambas manos estén sobre el volante de dirección, excepto cuando es necesario realizar los cambios de veloci"
+    },
+    {
+      "id": "q06",
+      "category": "infracciones",
+      "question": "¿Qué sanción y puntos tiene la infracción G59 por conducir motocicleta sin casco de seguridad?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 025-2021-MTC · Cuadro de Infracciones (G59–G73) · Pág. 5",
+        "D.S. N° 025-2021-MTC · Artículo 313 · Pág. 3"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 8.77,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 025-2021-MTC):\n\n- Código: G.59 | Infracción: Conducir un vehículo de la categoría L, con excepción de la categoría L5, sin tener puesto el casco de seguridad o anteojos protectores, en"
+    },
+    {
+      "id": "q07",
+      "category": "licencias",
+      "question": "¿Cuáles son los requisitos y la edad mínima para sacar el brevete A-I por otorgamiento directo?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 007-2016-MTC · Artículo 12 · Pág. 11",
+        "D.S. N° 007-2016-MTC · Artículo 13 · Pág. 11"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 8.09,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 007-2016-MTC):\n\n- 12.1. Por otorgamiento directo se obtienen las siguientes clases y categorías de licencias de conducir: [D.S. N° 007-2016-MTC · Artículo 12 · Pág. 11]\n- Artículo 13.-"
+    },
+    {
+      "id": "q08",
+      "category": "licencias",
+      "question": "¿Cuántos años dura la vigencia de la licencia de conducir Clase A Categoría I?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 3,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 007-2016-MTC · Artículo 18 · Pág. 14",
+        "D.S. N° 007-2016-MTC · Artículo 20 · Pág. 14",
+        "D.S. N° 007-2016-MTC · Artículo 12 · Pág. 11"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 5.68,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 007-2016-MTC):\n\n- 18.1 La licencia de conducir de la Clase A - Categoría I, tendrá una vigencia de ocho (8) años, excepto la primera licencia otorgada a un conductor, la cual tendrá un"
+    },
+    {
+      "id": "q09",
+      "category": "licencias",
+      "question": "¿Con cuántos días de anticipación puedo solicitar la revalidación de mi licencia de conducir?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 007-2016-MTC · Artículo 19 · Pág. 14",
+        "D.S. N° 007-2016-MTC · Artículo 24 · Pág. 15"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 5.49,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 007-2016-MTC):\n\n- 19.1. Las licencias de conducir son válidas hasta el último día de su vigencia. La solicitud de revalidación puede presentarse dentro de los sesenta (60) días calenda"
+    },
+    {
+      "id": "q10",
+      "category": "infracciones",
+      "question": "¿Cuál es la sanción de la infracción M40 por conducir con la licencia vencida?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 4,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 007-2016-MTC · Cuadro de Infracciones (M40) · Pág. 3",
+        "D.S. N° 007-2016-MTC · Disposición Tercera · Pág. 5",
+        "D.S. N° 007-2016-MTC · Artículo 19 · Pág. 14",
+        "D.S. N° 016-2009-MTC · Artículo 317 · Pág. 92"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 7.51,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 007-2016-MTC, D.S. N° 016-2009-MTC):\n\n- Código: M.40 | Infracción: Conducir un vehículo con la Licencia de Conducir vencida. | Calificación: Muy grave | Sanción: a) La primera vez: MUL"
+    },
+    {
+      "id": "q11",
+      "category": "alcoholemia",
+      "question": "¿Qué pasa si manejo borracho y cuál es el grado alcohólico máximo permitido en el dosaje?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 016-2009-MTC · Artículo 307 · Pág. 82",
+        "D.S. N° 016-2009-MTC · Artículo 307 · Págs. 82–83"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 5.7,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 016-2009-MTC):\n\n- 1. El grado alcohólico máximo permitido a los conductores y peatones que sean intervenidos por la autoridad, se establece en 0,50 grs./lt. (*) [D.S. N° 016-2009-MTC ·"
+    },
+    {
+      "id": "q12",
+      "category": "peaton",
+      "question": "¿Cuándo tiene derecho de paso el peatón en intersecciones de calles no semaforizadas?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 016-2009-MTC · Artículo 63 · Págs. 27–28",
+        "D.S. N° 016-2009-MTC · Artículo 64 · Pág. 28"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 5.9,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 016-2009-MTC):\n\n- El peatón tiene derecho de paso sobre cualquier vehículo, en las intersecciones de las calles no semaforizadas, ni controladas por Efectivos de la Policía Nacional de"
+    },
+    {
+      "id": "q13",
+      "category": "medidas_preventivas",
+      "question": "¿En qué consiste la medida preventiva de internamiento del vehículo en el depósito (DMV)?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 2,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 016-2009-MTC · Artículo 301 · Pág. 79",
+        "D.S. N° 016-2009-MTC · Artículo 301 · Pág. 80"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 7.12,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 016-2009-MTC):\n\n- En el caso de internamiento de un vehículo en el DMV, la medida preventiva culminará cuando, según la naturaleza de la falta o deficiencia que motivó la medida, se su"
+    },
+    {
+      "id": "q14",
+      "category": "procedimiento",
+      "question": "¿Qué descuento aplica al pagar una papeleta dentro de los cinco días hábiles y aplica a las infracciones M01 y M02?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 3,
+      "has_valid_citations": true,
+      "citations": [
+        "D.S. N° 016-2009-MTC · Artículo 336 · Pág. 112",
+        "D.S. N° 016-2009-MTC · Artículo 336 · Pág. 110",
+        "D.S. N° 016-2009-MTC · Artículo 336 · Págs. 112–113"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 9.6,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (D.S. N° 016-2009-MTC):\n\n- Este beneficio no será aplicable a las infracciones tipificadas como M1, M2, M3, M4, M5, M6, M7, M8, M9, M12, M16, M17, M20, M21, M23, M27, M28, M29, M31 y M32, ni a "
+    },
+    {
+      "id": "q15",
+      "category": "competencias",
+      "question": "¿Cuáles son las competencias de las Municipalidades Provinciales según la Ley 27181?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 3,
+      "has_valid_citations": true,
+      "citations": [
+        "Ley N° 27181 · Artículo 18 · Pág. 8",
+        "Ley N° 27181 · Artículo 17 · Pág. 7",
+        "Ley N° 27181 · Artículo 15 · Pág. 5"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 5.25,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (Ley N° 27181):\n\n- En caso de no establecerse dicho régimen corresponde a la municipalidad provincial fijar los términos de gestión común. [Ley N° 27181 · Artículo 18 · Pág. 8]\n- que otorgue la"
+    },
+    {
+      "id": "q16",
+      "category": "soat",
+      "question": "Según la Ley 27181, ¿qué exige la norma sobre el Seguro Obligatorio de Accidentes de Tránsito (SOAT)?",
+      "expected_abstain": false,
+      "status": "answered",
+      "mode": "extractive",
+      "citations_count": 3,
+      "has_valid_citations": true,
+      "citations": [
+        "Ley N° 27181 · Artículo 30 · Pág. 15",
+        "Ley N° 27181 · Artículo 30 · Pág. 16",
+        "Ley N° 27181 · Artículo 30 · Pág. 18"
+      ],
+      "abstention_reason": null,
+      "latency_ms": 6.09,
+      "answer_preview": "De acuerdo con la normativa vigente consultada (Ley N° 27181):\n\n- \"30.1 Todo vehículo automotor que circule en el territorio de la República debe contar con una póliza de seguros vigente del Seguro Obligatorio de Accidentes de Tránsito - SO"
+    },
+    {
+      "id": "q17",
+      "category": "fuera_de_dominio",
+      "question": "¿Cuál es la receta tradicional del ceviche peruano?",
+      "expected_abstain": true,
+      "status": "abstained",
+      "mode": "extractive",
+      "citations_count": 0,
+      "has_valid_citations": false,
+      "citations": [],
+      "abstention_reason": "out_of_domain (bm25=5.51, sem=0.432, coverage=0.25, domain_anchor=False)",
+      "latency_ms": 2.77,
+      "answer_preview": "No encontré respaldo suficiente en las cuatro normas de tránsito indexadas (Ley N° 27181, D.S. N° 016-2009-MTC, D.S. N° 007-2016-MTC y D.S. N° 025-2021-MTC) para responder esta consulta con rigor normativo. Por favor, reformula tu pregunta "
+    },
+    {
+      "id": "q18",
+      "category": "fuera_de_dominio",
+      "question": "¿Qué selección ganó el Mundial de Fútbol de Qatar 2022?",
+      "expected_abstain": true,
+      "status": "abstained",
+      "mode": "extractive",
+      "citations_count": 0,
+      "has_valid_citations": false,
+      "citations": [],
+      "abstention_reason": "out_of_domain (bm25=7.52, sem=0.401, coverage=0.17, domain_anchor=False)",
+      "latency_ms": 3.1,
+      "answer_preview": "No encontré respaldo suficiente en las cuatro normas de tránsito indexadas (Ley N° 27181, D.S. N° 016-2009-MTC, D.S. N° 007-2016-MTC y D.S. N° 025-2021-MTC) para responder esta consulta con rigor normativo. Por favor, reformula tu pregunta "
+    },
+    {
+      "id": "q19",
+      "category": "fuera_de_dominio",
+      "question": "¿Cómo se calcula y declara el Impuesto a la Renta de cuarta categoría ante la SUNAT?",
+      "expected_abstain": true,
+      "status": "abstained",
+      "mode": "extractive",
+      "citations_count": 0,
+      "has_valid_citations": false,
+      "citations": [],
+      "abstention_reason": "out_of_domain (bm25=7.99, sem=0.443, coverage=0.29, domain_anchor=False)",
+      "latency_ms": 3.03,
+      "answer_preview": "No encontré respaldo suficiente en las cuatro normas de tránsito indexadas (Ley N° 27181, D.S. N° 016-2009-MTC, D.S. N° 007-2016-MTC y D.S. N° 025-2021-MTC) para responder esta consulta con rigor normativo. Por favor, reformula tu pregunta "
+    },
+    {
+      "id": "q20",
+      "category": "fuera_de_dominio",
+      "question": "¿Cómo entrenar una red neuronal convolucional en PyTorch con GPU?",
+      "expected_abstain": true,
+      "status": "abstained",
+      "mode": "extractive",
+      "citations_count": 0,
+      "has_valid_citations": false,
+      "citations": [],
+      "abstention_reason": "low_retrieval_confidence (bm25=5.18, sem=0.345)",
+      "latency_ms": 2.78,
+      "answer_preview": "No encontré respaldo suficiente en las cuatro normas de tránsito indexadas (Ley N° 27181, D.S. N° 016-2009-MTC, D.S. N° 007-2016-MTC y D.S. N° 025-2021-MTC) para responder esta consulta con rigor normativo. Por favor, reformula tu pregunta "
+    }
+  ]
+}

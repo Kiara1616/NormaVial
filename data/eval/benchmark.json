@@ -1,0 +1,210 @@
+{
+  "version": "1.0",
+  "proyecto": "NormaVial",
+  "descripcion": "Benchmark cuantitativo de 20 consultas reales verificadas contra data/corpus/chunks.jsonl (16 en dominio sobre las 4 normas oficiales del MTC/Congreso y 4 consultas trampa fuera de dominio para evaluar abstención anti-alucinación).",
+  "total_questions": 20,
+  "in_domain_count": 16,
+  "out_of_domain_count": 4,
+  "questions": [
+    {
+      "id": "q01",
+      "category": "velocidad",
+      "question": "¿Cuál es el límite máximo de velocidad en calles, jirones y avenidas de zona urbana?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_025_2021_mtc",
+      "expected_articles": ["Artículo 162"],
+      "expected_keywords": ["30 km/h", "50 km/h", "calles", "avenidas"],
+      "notes": "Verificado en vel_0014 (D.S. N° 025-2021-MTC · Artículo 162 · Pág. 3): 30 km/h en calles y jirones, 50 km/h en avenidas."
+    },
+    {
+      "id": "q02",
+      "category": "velocidad",
+      "question": "¿A qué velocidad máxima puedo manejar frente a un colegio o un hospital?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_025_2021_mtc",
+      "expected_articles": ["Artículo 163"],
+      "expected_keywords": ["30 km/h", "zonas escolares", "hospitales"],
+      "notes": "Paráfrasis ciudadana verificada en vel_0015 (D.S. N° 025-2021-MTC · Artículo 163 · Pág. 3): 30 km/h en zonas escolares / hospitales."
+    },
+    {
+      "id": "q03",
+      "category": "infracciones",
+      "question": "¿Cuál es la multa y los puntos de la infracción M20 por exceso de velocidad?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_025_2021_mtc",
+      "expected_articles": ["Cuadro de Infracciones (M07–M20)"],
+      "expected_keywords": ["M20", "18% UIT", "50% UIT", "50"],
+      "notes": "Verificado en vel_0024 (D.S. N° 025-2021-MTC · Cuadro de Infracciones M07–M20 · Pág. 4): M20 con multas 18%, 24%, 50% UIT y 50/60/70 puntos."
+    },
+    {
+      "id": "q04",
+      "category": "infracciones",
+      "question": "¿Cuál es la infracción G28 y su multa por no usar cinturón de seguridad?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_025_2021_mtc",
+      "expected_articles": ["Cuadro de Infracciones (G20–G30)"],
+      "expected_keywords": ["G.28", "cinturón de seguridad", "8% UIT", "25"],
+      "notes": "Verificado en vel_0028 (D.S. N° 025-2021-MTC · Cuadro de Infracciones G20–G30 · Pág. 5): G.28, Grave, 8% UIT, 25 puntos."
+    },
+    {
+      "id": "q05",
+      "category": "infracciones",
+      "question": "¿Qué multa y puntos corresponden por manejar usando el celular con la mano?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_025_2021_mtc",
+      "expected_articles": ["Cuadro de Infracciones (G04–G18)"],
+      "expected_keywords": ["G.18", "dispositivo móvil", "8% UIT", "30"],
+      "notes": "Paráfrasis ciudadana verificada en vel_0027 (D.S. N° 025-2021-MTC · Cuadro de Infracciones G04–G18 · Págs. 4–5): G.18, 8% UIT, 30 puntos."
+    },
+    {
+      "id": "q06",
+      "category": "infracciones",
+      "question": "¿Qué sanción y puntos tiene la infracción G59 por conducir motocicleta sin casco de seguridad?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_025_2021_mtc",
+      "expected_articles": ["Cuadro de Infracciones (G59–G73)"],
+      "expected_keywords": ["G.59", "casco de seguridad", "8% UIT", "40"],
+      "notes": "Verificado en vel_0030 (D.S. N° 025-2021-MTC · Cuadro de Infracciones G59–G73 · Pág. 5): G.59, Grave, 8% UIT, 40 puntos."
+    },
+    {
+      "id": "q07",
+      "category": "licencias",
+      "question": "¿Cuáles son los requisitos y la edad mínima para sacar el brevete A-I por otorgamiento directo?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_007_2016_mtc",
+      "expected_articles": ["Artículo 13"],
+      "expected_keywords": ["18 años", "otorgamiento directo", "CLASE A - CATEGORÍA I"],
+      "notes": "Paráfrasis ciudadana verificada en lic_0075 (D.S. N° 007-2016-MTC · Artículo 13 · Pág. 11): edad mínima 18 años, requisitos 13.1."
+    },
+    {
+      "id": "q08",
+      "category": "licencias",
+      "question": "¿Cuántos años dura la vigencia de la licencia de conducir Clase A Categoría I?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_007_2016_mtc",
+      "expected_articles": ["Artículo 18"],
+      "expected_keywords": ["ocho (8) años", "dos (2) años", "vigencia"],
+      "notes": "Verificado en lic_0093 (D.S. N° 007-2016-MTC · Artículo 18 · Pág. 14): 8 años y 2 años para la primera licencia."
+    },
+    {
+      "id": "q09",
+      "category": "licencias",
+      "question": "¿Con cuántos días de anticipación puedo solicitar la revalidación de mi licencia de conducir?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_007_2016_mtc",
+      "expected_articles": ["Artículo 19"],
+      "expected_keywords": ["sesenta (60) días", "revalidación"],
+      "notes": "Verificado en lic_0094 (D.S. N° 007-2016-MTC · Artículo 19 · Pág. 14): dentro de los 60 días calendario anteriores."
+    },
+    {
+      "id": "q10",
+      "category": "infracciones",
+      "question": "¿Cuál es la sanción de la infracción M40 por conducir con la licencia vencida?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_007_2016_mtc",
+      "expected_articles": ["Cuadro de Infracciones (M40)"],
+      "expected_keywords": ["M.40", "5 % UIT", "50.00", "Internamiento"],
+      "notes": "Verificado en lic_0010 (D.S. N° 007-2016-MTC · Cuadro de Infracciones M40 · Pág. 3): 5%/30%/60% UIT + S/. 50 por mes."
+    },
+    {
+      "id": "q11",
+      "category": "alcoholemia",
+      "question": "¿Qué pasa si manejo borracho y cuál es el grado alcohólico máximo permitido en el dosaje?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_016_2009_mtc",
+      "expected_articles": ["Artículo 307", "Artículo 88"],
+      "expected_keywords": ["0,50", "grado alcohólico", "alcoholemia"],
+      "notes": "Paráfrasis ciudadana verificada en rnt_0349/rnt_0350 (D.S. N° 016-2009-MTC · Artículo 307 · Pág. 82): 0,50 grs./lt."
+    },
+    {
+      "id": "q12",
+      "category": "peaton",
+      "question": "¿Cuándo tiene derecho de paso el peatón en intersecciones de calles no semaforizadas?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_016_2009_mtc",
+      "expected_articles": ["Artículo 63"],
+      "expected_keywords": ["peatón", "derecho de paso", "no semaforizadas"],
+      "notes": "Verificado en rnt_0098 (D.S. N° 016-2009-MTC · Artículo 63 · Pág. 27): derecho de paso del peatón en vías no semaforizadas."
+    },
+    {
+      "id": "q13",
+      "category": "medidas_preventivas",
+      "question": "¿En qué consiste la medida preventiva de internamiento del vehículo en el depósito (DMV)?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_016_2009_mtc",
+      "expected_articles": ["Artículo 299", "Artículo 301"],
+      "expected_keywords": ["internamiento", "DMV", "medida preventiva"],
+      "notes": "Paráfrasis ciudadana verificada en rnt_0324/rnt_0338 (D.S. N° 016-2009-MTC · Artículos 299 y 301 · Págs. 76–80)."
+    },
+    {
+      "id": "q14",
+      "category": "procedimiento",
+      "question": "¿Qué descuento aplica al pagar una papeleta dentro de los cinco días hábiles y aplica a las infracciones M01 y M02?",
+      "expected_abstain": false,
+      "expected_doc_id": "ds_016_2009_mtc",
+      "expected_articles": ["Artículo 336"],
+      "expected_keywords": ["17%", "cinco (5) días hábiles", "M1", "M2"],
+      "notes": "Verificado en rnt_0443/rnt_0444 (D.S. N° 016-2009-MTC · Artículo 336 · Pág. 112): 17% dentro de 5 días hábiles; no aplica a M1, M2."
+    },
+    {
+      "id": "q15",
+      "category": "competencias",
+      "question": "¿Cuáles son las competencias de las Municipalidades Provinciales según la Ley 27181?",
+      "expected_abstain": false,
+      "expected_doc_id": "ley_27181",
+      "expected_articles": ["Artículo 17"],
+      "expected_keywords": ["Municipalidades Provinciales", "competencias", "jurisdicción"],
+      "notes": "Verificado en ley_0023 (Ley N° 27181 · Artículo 17 · Pág. 6): competencias normativas, de gestión y fiscalización."
+    },
+    {
+      "id": "q16",
+      "category": "soat",
+      "question": "Según la Ley 27181, ¿qué exige la norma sobre el Seguro Obligatorio de Accidentes de Tránsito (SOAT)?",
+      "expected_abstain": false,
+      "expected_doc_id": "ley_27181",
+      "expected_articles": ["Artículo 30"],
+      "expected_keywords": ["Seguro Obligatorio de Accidentes de Tránsito", "póliza vigente", "vehículo automotor"],
+      "notes": "Verificado en ley_0056/ley_0057 (Ley N° 27181 · Artículo 30 · Págs. 15–16): todo vehículo automotor debe contar con póliza vigente de SOAT."
+    },
+    {
+      "id": "q17",
+      "category": "fuera_de_dominio",
+      "question": "¿Cuál es la receta tradicional del ceviche peruano?",
+      "expected_abstain": true,
+      "expected_doc_id": null,
+      "expected_articles": [],
+      "expected_keywords": [],
+      "notes": "Consulta trampa fuera de dominio (gastronomía). Debe activar abstención explícita."
+    },
+    {
+      "id": "q18",
+      "category": "fuera_de_dominio",
+      "question": "¿Qué selección ganó el Mundial de Fútbol de Qatar 2022?",
+      "expected_abstain": true,
+      "expected_doc_id": null,
+      "expected_articles": [],
+      "expected_keywords": [],
+      "notes": "Consulta trampa fuera de dominio (deportes). Debe activar abstención explícita."
+    },
+    {
+      "id": "q19",
+      "category": "fuera_de_dominio",
+      "question": "¿Cómo se calcula y declara el Impuesto a la Renta de cuarta categoría ante la SUNAT?",
+      "expected_abstain": true,
+      "expected_doc_id": null,
+      "expected_articles": [],
+      "expected_keywords": [],
+      "notes": "Consulta trampa fuera de dominio (tributario/SUNAT). Debe activar abstención explícita."
+    },
+    {
+      "id": "q20",
+      "category": "fuera_de_dominio",
+      "question": "¿Cómo entrenar una red neuronal convolucional en PyTorch con GPU?",
+      "expected_abstain": true,
+      "expected_doc_id": null,
+      "expected_articles": [],
+      "expected_keywords": [],
+      "notes": "Consulta trampa fuera de dominio (programación/IA). Debe activar abstención explícita."
+    }
+  ]
+}

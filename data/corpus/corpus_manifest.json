@@ -1,0 +1,230 @@
+{
+  "proyecto": "NormaVial",
+  "generado_utc": "2026-12-09T21:02:52Z",
+  "total_documentos": 4,
+  "total_paginas": 195,
+  "total_chunks": 915,
+  "estadisticas_longitud": {
+    "min": 103,
+    "mediana": 716,
+    "p95": 1369,
+    "max": 1457,
+    "promedio": 786.2
+  },
+  "codigos_infraccion_unicos": 74,
+  "codigos_infraccion_conteo": {
+    "M01": 5,
+    "M02": 5,
+    "M03": 10,
+    "M04": 5,
+    "M05": 5,
+    "M06": 3,
+    "M07": 5,
+    "M08": 4,
+    "M09": 6,
+    "M11": 2,
+    "M12": 3,
+    "M13": 3,
+    "M16": 6,
+    "M17": 6,
+    "M18": 2,
+    "M19": 1,
+    "M20": 9,
+    "M21": 5,
+    "M23": 3,
+    "M24": 9,
+    "M25": 3,
+    "M26": 4,
+    "M27": 9,
+    "M28": 8,
+    "M29": 3,
+    "M31": 3,
+    "M32": 5,
+    "M35": 3,
+    "M37": 4,
+    "M38": 2,
+    "M39": 2,
+    "M40": 3,
+    "M41": 3,
+    "M42": 3,
+    "M43": 2,
+    "M44": 2,
+    "G01": 2,
+    "G02": 3,
+    "G04": 3,
+    "G08": 1,
+    "G10": 1,
+    "G12": 3,
+    "G13": 2,
+    "G15": 1,
+    "G16": 3,
+    "G18": 4,
+    "G20": 2,
+    "G21": 1,
+    "G23": 1,
+    "G25": 2,
+    "G27": 1,
+    "G28": 3,
+    "G29": 3,
+    "G30": 3,
+    "G31": 1,
+    "G32": 2,
+    "G41": 2,
+    "G47": 1,
+    "G51": 2,
+    "G52": 2,
+    "G58": 2,
+    "G59": 2,
+    "G64": 4,
+    "G67": 1,
+    "G68": 1,
+    "G69": 1,
+    "G70": 1,
+    "G71": 1,
+    "G72": 3,
+    "G73": 2,
+    "G74": 2,
+    "L02": 3,
+    "L03": 1,
+    "L07": 2
+  },
+  "hallazgos_limpieza": [
+    {
+      "doc_id": "ds_016_2009_mtc",
+      "tipo": "limpieza_cabeceras_spij",
+      "cabeceras_pies_eliminados": 0,
+      "detalle": "Limpieza de cabeceras/pies repetitivos SPIJ y reconstrucción de párrafos/guiones de corte de palabra para ds_016_2009_mtc_rnt_spij.pdf."
+    },
+    {
+      "doc_id": "ds_007_2016_mtc",
+      "tipo": "lectura_doble_columna_y_tablas_el_peruano",
+      "tablas_extraidas": [
+        {
+          "pagina": 3,
+          "seccion": "Modificación Anexo I RNT - Infracción M40",
+          "filas_extraidas": 1
+        },
+        {
+          "pagina": 31,
+          "seccion": "Anexo I - Infracciones y Sanciones de Certificados de Salud (ECSAL)",
+          "filas_extraidas": 12
+        },
+        {
+          "pagina": 31,
+          "seccion": "Anexo II - Infracciones y Sanciones de Escuelas de Conductores",
+          "filas_extraidas": 2
+        },
+        {
+          "pagina": 32,
+          "seccion": "Anexo II - Infracciones y Sanciones de Escuelas de Conductores",
+          "filas_extraidas": 13
+        }
+      ],
+      "ligaduras_normalizadas": 364,
+      "paginas_en_blanco_omitidas": [
+        2
+      ],
+      "cabeceras_pies_eliminados": 31,
+      "detalle": "Extracción en orden de lectura por columnas (izquierda -> derecha, arriba -> abajo) con detección de tablas de ancho completo para ds_007_2016_mtc_licencias.pdf."
+    },
+    {
+      "doc_id": "ds_025_2021_mtc",
+      "tipo": "recorte_norma_ajena_inicio",
+      "pagina": 1,
+      "norma_ajena_eliminada": "DECRETO SUPREMO Nº 039-2021-RE (Relaciones Exteriores / SENASA)",
+      "segmentos_eliminados": 28,
+      "caracteres_eliminados": 3302,
+      "detalle": "La página 1 del recorte de El Peruano inicia con el D.S. N° 039-2021-RE (pago de cuotas internacionales SENASA). Se detectó el encabezado oficial de TRANSPORTES Y COMUNICACIONES / DECRETO SUPREMO Nº 025-2021-MTC y se recortó el 100% del texto previo ajeno."
+    },
+    {
+      "doc_id": "ds_025_2021_mtc",
+      "tipo": "recorte_norma_ajena_fin",
+      "pagina": 10,
+      "norma_ajena_eliminada": "RESOLUCIÓN MINISTERIAL Nº 692-2021-MTC/01.03 (TV CONECTANDO LOS PUEBLOS E.I.R.L. - telecomunicaciones)",
+      "segmentos_eliminados": 15,
+      "caracteres_eliminados": 4352,
+      "detalle": "La página 10 del recorte de El Peruano contiene, tras el cierre del D.S. N° 025-2021-MTC (código de publicación 1974058-2), la Resolución Ministerial Nº 692-2021-MTC/01.03 sobre concesión de telecomunicaciones. Se recortó el 100% del texto posterior ajeno."
+    },
+    {
+      "doc_id": "ds_025_2021_mtc",
+      "tipo": "lectura_doble_columna_y_tablas_el_peruano",
+      "tablas_extraidas": [
+        {
+          "pagina": 4,
+          "seccion": "Anexo I - Cuadro de Tipificación de Infracciones y Control de Puntos",
+          "filas_extraidas": 17
+        },
+        {
+          "pagina": 5,
+          "seccion": "Anexo I - Cuadro de Tipificación de Infracciones y Control de Puntos",
+          "filas_extraidas": 15
+        }
+      ],
+      "ligaduras_normalizadas": 0,
+      "paginas_en_blanco_omitidas": [],
+      "cabeceras_pies_eliminados": 11,
+      "detalle": "Extracción en orden de lectura por columnas (izquierda -> derecha, arriba -> abajo) con detección de tablas de ancho completo para ds_025_2021_mtc_velocidades.pdf."
+    },
+    {
+      "doc_id": "ley_27181",
+      "tipo": "limpieza_cabeceras_spij",
+      "cabeceras_pies_eliminados": 85,
+      "detalle": "Limpieza de cabeceras/pies repetitivos SPIJ y reconstrucción de párrafos/guiones de corte de palabra para ley_27181_transporte.pdf."
+    },
+    {
+      "doc_id": "ds_016_2009_mtc",
+      "tipo": "estructura_anexo_spij",
+      "detalle": "La edición SPIJ del D.S. N° 016-2009-MTC contiene el articulado completo del TUO del RNT y notas SPIJ con referencias a los códigos del Anexo I (en págs. 110–125 incluye el enlace web original del SPIJ a los Anexos PDF); los cuadros tabulares actualizados de infracciones y puntos (M07–L07, incluyendo M20) y M40 se extraen directamente desde las tablas de D.S. N° 025-2021-MTC y D.S. N° 007-2016-MTC."
+    }
+  ],
+  "documentos": [
+    {
+      "doc_id": "ds_016_2009_mtc",
+      "norma": "D.S. N° 016-2009-MTC",
+      "titulo_norma": "TUO del Reglamento Nacional de Tránsito – Código de Tránsito",
+      "archivo": "ds_016_2009_mtc_rnt_spij.pdf",
+      "url_oficial": "https://www.gob.pe/institucion/mtc/normas-legales/9897-016-2009-mtc",
+      "url_pdf": "https://cdn.www.gob.pe/uploads/document/file/160630/Publicaci%C3%B3n%20del%20Decreto%20Supremo%20N%C2%B0%20016-2009-MTC%20en%20el%20Sistema%20Peruano%20de%20Informaci%C3%B3n%20Jur%C3%ADdica%20-%20SPIJ.pdf",
+      "paginas": 125,
+      "tamano_bytes": 856666,
+      "sha256": "1601663dc7375d9574759a9f7decd8d50aa952cccb1d6910f8391fe33d1e01a4",
+      "chunks": 496
+    },
+    {
+      "doc_id": "ds_007_2016_mtc",
+      "norma": "D.S. N° 007-2016-MTC",
+      "titulo_norma": "Reglamento Nacional del Sistema de Emisión de Licencias de Conducir",
+      "archivo": "ds_007_2016_mtc_licencias.pdf",
+      "url_oficial": "https://www.gob.pe/institucion/mtc/normas-legales/9961-007-2016-mtc",
+      "url_pdf": "https://cdn.www.gob.pe/uploads/document/file/396829/9961-publicacion-del-decreto-supremo-n-007-2016-mtc-en-el-diario-oficial-el-peruano.pdf",
+      "paginas": 32,
+      "tamano_bytes": 380902,
+      "sha256": "3cf4dfa5fe0060deaef713819e2ecf9474726ccb19f9eb82fbf49ebe68c7abde",
+      "chunks": 244
+    },
+    {
+      "doc_id": "ds_025_2021_mtc",
+      "norma": "D.S. N° 025-2021-MTC",
+      "titulo_norma": "Reglamento del Sistema de Control de Licencias de Conducir por Puntos y modificatoria de límites de velocidad (RNT)",
+      "archivo": "ds_025_2021_mtc_velocidades.pdf",
+      "url_oficial": "https://www.gob.pe/institucion/mtc/normas-legales/2026176-025-2021-mtc",
+      "url_pdf": "https://cdn.www.gob.pe/uploads/document/file/2022741/DS%20025-2021-MTC.pdf.pdf",
+      "paginas": 10,
+      "tamano_bytes": 351612,
+      "sha256": "b9c9b33180db525e6b54fe16d5e61ed65abdea5b10f6ac1140ab44d7407a9228",
+      "chunks": 73
+    },
+    {
+      "doc_id": "ley_27181",
+      "norma": "Ley N° 27181",
+      "titulo_norma": "Ley General de Transporte y Tránsito Terrestre",
+      "archivo": "ley_27181_transporte.pdf",
+      "url_oficial": "https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/9868-27181",
+      "url_pdf": "https://cdn.www.gob.pe/uploads/document/file/19071/1_0_3106.pdf",
+      "paginas": 28,
+      "tamano_bytes": 214063,
+      "sha256": "fd28f7e3d7650991aa8726f7dd00da344a8cb26d1365b28965c11fa6b56180c9",
+      "chunks": 102
+    }
+  ]
+}

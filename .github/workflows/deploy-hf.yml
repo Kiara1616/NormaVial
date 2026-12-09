@@ -1,0 +1,148 @@
+name: Deploy to Hugging Face Spaces
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-hf-space:
+    name: Sync Repository to Hugging Face Spaces (Docker)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Hugging Face deployment configuration
+        id: check_config
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_SPACE_REPO" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Despliegue en Hugging Face Spaces omitido (sin credenciales configuradas)"
+              echo ""
+              echo "Este workflow finalizó correctamente sin realizar push porque falta configurar:"
+              if [ -z "$HF_TOKEN" ]; then
+                echo "- Secret del repositorio: \`HF_TOKEN\` (Access Token de Hugging Face con permiso **Write**)."
+              fi
+              if [ -z "$HF_SPACE_REPO" ]; then
+                echo "- Variable del repositorio: \`HF_SPACE_REPO\` (por ejemplo, \`Kiara1616/NormaVial\`)."
+              fi
+              echo ""
+              echo "Cuando configures ambos valores en **Settings > Secrets and variables > Actions**, cada push a \`main\` o ejecución manual (\`workflow_dispatch\`) sincronizará automáticamente el Space Docker en el puerto \`7860\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Python 3.12
+        if: steps.check_config.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install huggingface_hub
+        if: steps.check_config.outputs.configured == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir "huggingface_hub>=0.25.0"
+
+      - name: Stage Space files with Hugging Face YAML header and upload
+        if: steps.check_config.outputs.configured == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import shutil
+          import tempfile
+          from pathlib import Path
+          from huggingface_hub import HfApi
+
+          token = os.environ["HF_TOKEN"]
+          space_repo = os.environ["HF_SPACE_REPO"]
+          commit_sha = os.environ.get("GITHUB_SHA", "")[:7]
+
+          repo_root = Path(".").resolve()
+          exclude_dirs = {
+              ".git",
+              ".github",
+              ".venv",
+              "venv",
+              "__pycache__",
+              ".pytest_cache",
+          }
+          exclude_rel_prefixes = (
+              Path("data/raw"),
+              Path("data/index"),
+          )
+
+          frontmatter = "\n".join([
+              "---",
+              "title: NormaVial",
+              "colorFrom: blue",
+              "colorTo: slate",
+              "sdk: docker",
+              "app_port: 7860",
+              "short_description: Asistente RAG de normativa oficial de transito del Peru",
+              "license: mit",
+              "pinned: false",
+              "---",
+              "",
+          ])
+
+          with tempfile.TemporaryDirectory(prefix="normavial-hf-") as tmp_dir:
+              stage_root = Path(tmp_dir)
+
+              for path in repo_root.rglob("*"):
+                  rel = path.relative_to(repo_root)
+                  if any(part in exclude_dirs for part in rel.parts):
+                      continue
+                  if any(rel == prefix or prefix in rel.parents for prefix in exclude_rel_prefixes):
+                      continue
+                  if path.is_file():
+                      if path.suffix in {".log", ".pyc"} or path.name == ".env":
+                          continue
+                      dest = stage_root / rel
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(path, dest)
+
+              readme_path = stage_root / "README.md"
+              readme_body = readme_path.read_text(encoding="utf-8") if readme_path.exists() else "# NormaVial\n"
+              readme_body = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", readme_body, flags=re.DOTALL)
+              readme_path.write_text(frontmatter + readme_body, encoding="utf-8")
+
+              api = HfApi(token=token)
+              api.upload_folder(
+                  folder_path=str(stage_root),
+                  repo_id=space_repo,
+                  repo_type="space",
+                  commit_message=f"Deploy NormaVial from GitHub Actions ({commit_sha})",
+                  delete_patterns=[
+                      "*.py",
+                      "rag/*.py",
+                      "data/corpus/*",
+                      "data/eval/*",
+                      "docs/*",
+                  ],
+              )
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write("## Despliegue completado en Hugging Face Spaces\n\n")
+                  fh.write(f"- Space: https://huggingface.co/spaces/{space_repo}\n")
+                  fh.write(f"- Commit origen: `{commit_sha}`\n")
+                  fh.write("- SDK: `docker` (puerto `7860`)\n")
+          PY

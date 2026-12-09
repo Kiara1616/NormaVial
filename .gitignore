@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Testing & linters
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw PDFs and rebuilt binary indexes (reproducible from versioned chunks.jsonl)
+data/raw/*.pdf
+data/index/*.npz
+data/index/*.pkl
+
+# Explicitly keep audited corpus and evaluation artifacts tracked in Git:
+#   - data/corpus/chunks.jsonl
+#   - data/corpus/corpus_manifest.json
+#   - data/eval/benchmark.json
+#   - data/eval/eval_report.json
+!data/corpus/chunks.jsonl
+!data/corpus/corpus_manifest.json
+!data/eval/benchmark.json
+!data/eval/eval_report.json

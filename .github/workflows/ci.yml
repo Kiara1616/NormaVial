@@ -1,0 +1,91 @@
+name: NormaVial CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  rag-quality-and-tests:
+    name: RAG Index, Quantitative Gates & Pytest
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Verify Python compilation (app.py and rag/)
+        run: |
+          python -m py_compile app.py rag/__init__.py rag/ingest.py rag/retriever.py rag/generator.py rag/pipeline.py rag/evaluate.py
+
+      - name: Rebuild hybrid RAG index from audited corpus
+        run: |
+          python -m rag.retriever --build
+
+      - name: Run quantitative evaluation and check RAG quality gates
+        run: |
+          python -m rag.evaluate
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/eval/eval_report.json").read_text(encoding="utf-8"))
+          hybrid = report["ablation"]["hybrid"]
+          summary = report["pipeline_summary"]
+          gates = report["quality_gates"]
+
+          print(
+              f"Hybrid Recall@1={hybrid['recall_at_1']:.4f} | "
+              f"Recall@3={hybrid['recall_at_3']:.4f} | "
+              f"Recall@5={hybrid['recall_at_5']:.4f} | "
+              f"MRR@5={hybrid['mrr_at_5']:.4f} | "
+              f"Abstention={summary['abstention_accuracy']:.4f} | "
+              f"CitationRate={summary['citation_rate']:.4f}"
+          )
+
+          assert hybrid["recall_at_5"] >= 0.85, f"Recall@5 gate failed: {hybrid['recall_at_5']}"
+          assert summary["abstention_accuracy"] == 1.0, f"Abstention gate failed: {summary['abstention_accuracy']}"
+          assert summary["false_abstention_rate"] == 0.0, f"False abstention gate failed: {summary['false_abstention_rate']}"
+          assert summary["citation_rate"] == 1.0, f"Citation rate gate failed: {summary['citation_rate']}"
+          assert gates["all_passed"] is True, f"Quality gates did not pass: {gates}"
+          PY
+
+      - name: Run full pytest suite
+        run: |
+          pytest -v
+
+  docker-build-check:
+    name: Docker Build Check (HF Spaces Port 7860)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build NormaVial Docker image
+        run: |
+          docker build -t normavial:ci .
+
+      - name: Inspect exposed container port
+        run: |
+          docker image inspect normavial:ci --format "ExposedPorts={{json .Config.ExposedPorts}}"
