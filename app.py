@@ -46,8 +46,8 @@ NORM_LABEL_TO_DOC_ID: dict[str, str | None] = dict(NORM_OPTIONS)
 
 EXAMPLE_QUERIES: list[tuple[str, str]] = [
     (
-        "¿Cuál es la sanción por la infracción M01 y M02?",
-        "¿Cuál es la sanción por la infracción M01 y M02?",
+        "¿Cuál es la sanción y multa por la infracción M20 por exceso de velocidad?",
+        "¿Cuál es la sanción y multa por la infracción M20 por exceso de velocidad?",
     ),
     (
         "¿Cuáles son los límites máximos de velocidad en zonas urbanas?",

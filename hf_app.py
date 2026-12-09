@@ -54,7 +54,7 @@ NORM_OPTIONS: list[tuple[str, str | None]] = [
 NORM_LABEL_TO_DOC_ID: dict[str, str | None] = dict(NORM_OPTIONS)
 
 EXAMPLE_QUERIES: list[str] = [
-    "¿Cuál es la sanción por la infracción M01 y M02?",
+    "¿Cuál es la sanción y multa por la infracción M20 por exceso de velocidad?",
     "¿Cuáles son los límites máximos de velocidad en zonas urbanas?",
     "¿Qué requisitos se exigen para obtener la licencia A-I?",
     "¿Cuándo corresponde el internamiento del vehículo?",
@@ -411,44 +411,45 @@ CUSTOM_STYLE_HTML = """
 .nv-hero-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .nv-hero-pill { font-size: 0.78rem; font-weight: 500; color: #FFFFFF !important; border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.07); padding: 0.32rem 0.82rem; border-radius: 999px; }
 .nv-section-title { font-size: 1rem; font-weight: 700; margin: 1.25rem 0 0.65rem; }
-.nv-answer-card { border: 1px solid #E5E0D8; border-top: 3px solid #B45309; border-radius: 14px; padding: 1.25rem 1.4rem; background: var(--background-fill-primary, #FFFFFF); }
+.nv-answer-card { border: 1px solid rgba(148, 163, 184, 0.28); border-top: 3px solid #D97706; border-radius: 14px; padding: 1.25rem 1.4rem; background: var(--background-fill-primary, #FFFFFF); }
 .nv-answer-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
-.nv-badge-ok { font-size: 0.76rem; font-weight: 600; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; padding: 0.22rem 0.65rem; border-radius: 999px; }
-.nv-badge-warn { font-size: 0.76rem; font-weight: 600; background: #FFF7ED; color: #9A3412; border: 1px solid #FDBA74; padding: 0.22rem 0.65rem; border-radius: 999px; }
-.nv-mode-note { font-size: 0.78rem; opacity: 0.78; }
-.nv-para { margin: 0.45rem 0; line-height: 1.62; font-size: 0.94rem; }
-.nv-list { margin: 0.45rem 0 0.2rem 1.25rem; padding: 0; line-height: 1.6; font-size: 0.93rem; }
-.nv-inline-cite { font-size: 0.80rem; font-weight: 600; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; padding: 0.08rem 0.42rem; border-radius: 6px; }
+.nv-badge-ok { display: inline-block; font-size: 0.78rem; font-weight: 700; background: #065F46 !important; color: #ECFDF5 !important; border: 1px solid #10B981 !important; padding: 0.24rem 0.72rem; border-radius: 999px; }
+.nv-badge-warn { display: inline-block; font-size: 0.78rem; font-weight: 700; background: #9A3412 !important; color: #FFF7ED !important; border: 1px solid #F97316 !important; padding: 0.24rem 0.72rem; border-radius: 999px; }
+.nv-mode-note { font-size: 0.78rem; opacity: 0.82; }
+.nv-para { margin: 0.45rem 0; line-height: 1.64; font-size: 0.94rem; }
+.nv-list { margin: 0.5rem 0 0.2rem 1.25rem; padding: 0; line-height: 1.64; font-size: 0.93rem; }
+.nv-list li { margin-bottom: 0.5rem; }
+.nv-inline-cite { display: inline-block; font-size: 0.79rem; font-weight: 600; background: #78350F !important; color: #FEF3C7 !important; border: 1px solid #D97706 !important; padding: 0.08rem 0.48rem; border-radius: 6px; margin-left: 0.2rem; }
 .nv-cite-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem; }
-.nv-cite-card { border: 1px solid #E5E0D8; border-radius: 12px; padding: 0.9rem 1rem; background: var(--background-fill-primary, #FFFFFF); display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; }
-.nv-cite-norma { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: #B45309; }
+.nv-cite-card { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; padding: 0.9rem 1rem; background: var(--background-fill-primary, #FFFFFF); display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; }
+.nv-cite-norma { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: #D97706 !important; }
 .nv-cite-art { font-size: 0.93rem; font-weight: 600; }
 .nv-cite-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; opacity: 0.88; }
-.nv-link { color: #B45309 !important; font-weight: 600; text-decoration: none !important; }
+.nv-link { color: #F59E0B !important; font-weight: 600; text-decoration: none !important; }
 .nv-link:hover { text-decoration: underline !important; }
-.nv-chunk-card { border: 1px solid #E5E0D8; border-radius: 12px; padding: 0.95rem 1.1rem; margin-bottom: 0.75rem; background: var(--background-fill-primary, #FFFFFF); }
+.nv-chunk-card { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; padding: 0.95rem 1.1rem; margin-bottom: 0.75rem; background: var(--background-fill-primary, #FFFFFF); }
 .nv-chunk-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 .nv-chunk-title { font-size: 0.9rem; font-weight: 700; }
 .nv-chunk-sub { font-size: 0.78rem; opacity: 0.75; margin: 0.2rem 0 0.55rem; }
 .nv-code-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem; }
-.nv-code-tag { font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 600; background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; padding: 0.1rem 0.45rem; border-radius: 6px; }
-.nv-chunk-text { white-space: pre-wrap; font-family: inherit; font-size: 0.85rem; line-height: 1.55; margin: 0; padding: 0.7rem 0.85rem; border-radius: 8px; background: rgba(180, 83, 9, 0.05); border: 1px solid rgba(180, 83, 9, 0.14); }
+.nv-code-tag { font-family: ui-monospace, monospace; font-size: 0.74rem; font-weight: 600; background: #78350F !important; color: #FEF3C7 !important; border: 1px solid #D97706 !important; padding: 0.1rem 0.45rem; border-radius: 6px; }
+.nv-chunk-text { white-space: pre-wrap; font-family: inherit; font-size: 0.85rem; line-height: 1.55; margin: 0; padding: 0.7rem 0.85rem; border-radius: 8px; background: rgba(217, 119, 6, 0.08); border: 1px solid rgba(217, 119, 6, 0.22); }
 .nv-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; }
-.nv-kpi-card { border: 1px solid #E5E0D8; border-top: 2.5px solid #B45309; border-radius: 12px; padding: 1rem 1.15rem; background: var(--background-fill-primary, #FFFFFF); }
-.nv-kpi-label { font-size: 0.8rem; opacity: 0.75; }
+.nv-kpi-card { border: 1px solid rgba(148, 163, 184, 0.28); border-top: 2.5px solid #D97706; border-radius: 12px; padding: 1rem 1.15rem; background: var(--background-fill-primary, #FFFFFF); }
+.nv-kpi-label { font-size: 0.8rem; opacity: 0.78; }
 .nv-kpi-val { font-size: 1.75rem; font-weight: 800; margin: 0.25rem 0; }
-.nv-kpi-sub { font-size: 0.78rem; opacity: 0.72; }
-.nv-table-wrap { overflow-x: auto; border: 1px solid #E5E0D8; border-radius: 12px; }
+.nv-kpi-sub { font-size: 0.78rem; opacity: 0.74; }
+.nv-table-wrap { overflow-x: auto; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; }
 .nv-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.nv-table th, .nv-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid #E5E0D8; }
-.nv-table thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(180, 83, 9, 0.06); }
-.nv-row-active td { font-weight: 700; background: rgba(217, 119, 6, 0.12); }
+.nv-table th, .nv-table td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.22); }
+.nv-table thead th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(217, 119, 6, 0.10); }
+.nv-row-active td { font-weight: 700; background: rgba(217, 119, 6, 0.16); }
 .nv-mono { font-family: ui-monospace, monospace; font-size: 0.78rem; }
-.nv-limits-card { border: 1px solid #E5E0D8; border-radius: 12px; padding: 1rem 1.25rem; font-size: 0.88rem; line-height: 1.6; }
+.nv-limits-card { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 12px; padding: 1rem 1.25rem; font-size: 0.88rem; line-height: 1.6; }
 .nv-limits-card ul { margin: 0; padding-left: 1.2rem; }
-.nv-empty { border: 1px dashed #D1C9BC; border-radius: 12px; padding: 1.25rem; text-align: center; opacity: 0.82; }
-.nv-muted { font-size: 0.84rem; opacity: 0.78; margin-bottom: 0.6rem; }
-.nv-footer { text-align: center; font-size: 0.8rem; opacity: 0.72; margin-top: 1.75rem; padding-top: 0.9rem; border-top: 1px solid #E5E0D8; }
+.nv-empty { border: 1px dashed rgba(148, 163, 184, 0.45); border-radius: 12px; padding: 1.25rem; text-align: center; opacity: 0.84; }
+.nv-muted { font-size: 0.84rem; opacity: 0.8; margin-bottom: 0.6rem; }
+.nv-footer { text-align: center; font-size: 0.8rem; opacity: 0.74; margin-top: 1.75rem; padding-top: 0.9rem; border-top: 1px solid rgba(148, 163, 184, 0.25); }
 </style>
 """
 
